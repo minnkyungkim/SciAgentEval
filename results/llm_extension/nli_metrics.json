@@ -1,0 +1,114 @@
+{
+  "scifact": {
+    "accuracy": {
+      "correct": 10,
+      "n": 24,
+      "estimate": 0.4166666666666667,
+      "wilson95": [
+        0.24467602609811764,
+        0.6116533413477124
+      ]
+    },
+    "accuracy_stratified_bootstrap": {
+      "n_items": 24,
+      "estimate": 0.4166666666666667,
+      "bootstrap95": [
+        0.2916666666666667,
+        0.5833333333333334
+      ]
+    },
+    "macro_f1": 0.35802469135802467,
+    "confusion": [
+      [
+        1,
+        1,
+        6,
+        0
+      ],
+      [
+        0,
+        2,
+        6,
+        0
+      ],
+      [
+        0,
+        1,
+        7,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "labels": [
+      "S",
+      "C",
+      "U",
+      "invalid"
+    ],
+    "per_class": {
+      "S": {
+        "correct": 1,
+        "n": 8,
+        "estimate": 0.125,
+        "wilson95": [
+          0.02241749145005667,
+          0.4708881822128535
+        ]
+      },
+      "C": {
+        "correct": 2,
+        "n": 8,
+        "estimate": 0.25,
+        "wilson95": [
+          0.071479212752109,
+          0.5907245696898311
+        ]
+      },
+      "U": {
+        "correct": 7,
+        "n": 8,
+        "estimate": 0.875,
+        "wilson95": [
+          0.5291118177871464,
+          0.9775825085499433
+        ]
+      }
+    },
+    "prediction_counts": {
+      "U": 19,
+      "C": 4,
+      "S": 1
+    }
+  },
+  "scifact_truncations": 6,
+  "nli_protocol_sha256": "add63ca181922274d979aa49113a2a6ba438e6f3a509e671cb891ca7eb7828e5",
+  "scope": "real frozen NLI inference; output about generated claims is not expert-confirmed truth",
+  "generated": {
+    "n": 24,
+    "counts": {
+      "S": 8,
+      "C": 6,
+      "U": 10
+    },
+    "n_truncated": 0,
+    "by_generator": {
+      "qwen": {
+        "n": 0,
+        "counts": {}
+      },
+      "smol": {
+        "n": 24,
+        "counts": {
+          "S": 8,
+          "C": 6,
+          "U": 10
+        }
+      }
+    }
+  }
+}

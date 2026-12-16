@@ -1,0 +1,47 @@
+# Reproducible local downloads and raw judge inputs (not redistributed)
+/data/ori_pqal.json
+/results/judge_inputs.private.jsonl
+/results/judge_api*.jsonl
+
+# Personal preparation material is not project source
+/docs/INTERVIEW_NOTES.md
+
+# Credentials and local environments
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store
+
+# Private employer-facing technical reports and their reconstruction sources
+/SciAgentEval_Technical_Report*.pdf
+/SciAgentEval_Technical_Report*.html
+/build_report.py
+/build_report_ko.py
+/requirements-report-ko.txt
+
+# Local scientific claim corpus/model weights and sensitive raw inference
+/data/scifact_private/
+/results/llm_extension/*.private.jsonl
+/results/llm_extension/*.private.json
+/models/
+*.gguf
+/SciAgentEval_Extended_Technical_Report_KO.pdf
+/SciAgentEval_Extended_Technical_Report_KO.html
+/build_report_extension_ko.py
+
+# Never commit local model artifacts / private deliverables
+*.private.*
+*.onnx
+*.safetensors
+*.pdf
+*_Private_Inference_Evidence.zip
+*_Technical_Report*.html
+*.env
+/model_cache/

@@ -1,0 +1,20 @@
+{
+  "model": "qwen",
+  "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+  "revision": "9217f5db79a29953eb74d5343926648285ec7e67",
+  "filename": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+  "local": "qwen-0.5b-q4km.gguf",
+  "quantization": "Q4_K_M",
+  "sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+  "bytes": 491400032,
+  "llama_cpp_python": "0.3.38",
+  "python": "3.12.16",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "runtime": {
+    "n_ctx": 4096,
+    "n_threads": 4,
+    "n_batch": 128,
+    "n_gpu_layers": 0,
+    "llama_cpp_python": "0.3.38"
+  }
+}

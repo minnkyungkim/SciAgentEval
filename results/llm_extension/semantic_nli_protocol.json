@@ -1,0 +1,13 @@
+{
+  "frozen_utc": "2026-12-16T14:05:25Z",
+  "parent_protocol_sha256": "3ff3aade8bd9e8eeaab33a94ffb7da211e1769617bf41f46790446741977f7bf",
+  "scope": "additional comparator fixed before NLI inference; no LLM semantic scores viewed",
+  "repo": "cross-encoder/nli-MiniLM2-L6-H768",
+  "revision": "b95119ce93d3e065de6214e38cd4a97b0f2f2c6d",
+  "model_filename": "onnx/model_quint8_avx2.onnx",
+  "training_data": "SNLI and MultiNLI per model card",
+  "model_card": "https://huggingface.co/cross-encoder/nli-MiniLM2-L6-H768",
+  "preset": "argmax logits; C=contradiction, S=entailment, U=neutral; context first, claim second; max 512 tokens, truncate evidence only, retain claim; track truncation; no threshold tuning",
+  "samples": "same frozen SciFact 24 items and same parse-valid generated claims with valid citation; full abstract for SciFact, cited section for generated claim",
+  "statistics": "benchmark accuracy, nominal Wilson/stratified bootstrap, macro-F1, confusion matrix; generated claim labels are proxy only"
+}

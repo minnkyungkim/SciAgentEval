@@ -1,107 +1,149 @@
 # SciAgentEval
-**A reproducible statistical evaluation prototype for scientific AI systems**  
-- **Project owner and maintainer:** Minnkyung Kim
-- **Development:** December 2026
-- **Attribution and rights:** [NOTICE.md](NOTICE.md) · [CITATION.cff](CITATION.cff)
 
-Independent research portfolio; not affiliated with Risorius or NOE. Implementation, reference experiments and documentation were developed with ChatGPT assistance. The recorded results are AI-assisted project artifacts and are not a claim that Minnkyung Kim personally authored every line or independently ran every experiment.
+**A statistical evaluation framework for trustworthy scientific AI**
 
-The employer-facing technical reports are intentionally kept private. This public repository provides the implementation, reproducibility instructions, derived evaluation artifacts and dashboard.
+SciAgentEval investigates whether automated evaluation is reliable enough to support model decisions. It separates **answer accuracy**, **evaluator reliability**, and **semantic evidence validity**, and makes uncertainty and failure modes visible rather than treating a single score as proof of trustworthiness.
 
-## Result in one minute
+**Minnkyung Kim** · Project owner and maintainer · Independent research portfolio · Version 2.0.0 · December 2026
 
-On 500 fixed expert-annotated PubMedQA test questions, adding abstract evidence to a small TF-IDF logistic baseline increased accuracy from **54.2% to 56.2%** but decreased macro-F1 from **0.349 to 0.290**. The paired accuracy improvement was uncertain (95% paired bootstrap interval: -2.2 to +6.2 percentage points). Minority-label recall fell substantially. The configured offline regression gate therefore returned **HOLD**, despite higher average accuracy.
+[Open the evaluation dashboard (after GitHub Pages activation)](https://minnkyungkim.github.io/SciAgentEval/) · [Reproduce results](#reproduce) · [Experiment protocols](docs/LLM_EXTENSION.md) · [Release notes](CHANGELOG.md)
 
-A separate **interactive ChatGPT judge pilot** selected the expert-reference-consistent option on 20 of 24 randomized two-answer comparison tasks (83.3%, Wilson 95% CI 64.1–93.3%; Cohen's κ 0.667). It used evidence sections without access to the answer key during scoring. Candidates were constructed from the expert label and a randomly selected wrong label; this is *not* a dataset of actual agent outputs. The pilot did not use an API, pinned endpoint/model ID, independent domain raters or repeated blind sessions. Judge reasons, choices, protocol, reference key and packet hashes are recorded. Style/position subgroups are exploratory. The optional API runner is implemented but has not been exercised with a live endpoint.
+The dashboard also works offline: download [SciAgentEval_Dashboard.html](SciAgentEval_Dashboard.html) using GitHub's download control and open it in a local browser. The GitHub file viewer itself displays HTML source, not the running dashboard.
 
-Two stress tests on the actual 500 v2 predictions show (1) all deliberately invalid evidence pointers are detected without changing answer accuracy; (2) artificial confidence inflation leaves accuracy unchanged while worsening proper scoring rules. These are controlled perturbations, not real clinical incidents.
+## Findings at a glance
 
-## What is implemented
+| Evaluation question | Observed result | Interpretation |
+|---|---|---|
+| Does accuracy alone justify a release? | **54.2% → 56.2%** accuracy; macro-F1 **0.349 → 0.290** on 500 fixed PubMedQA questions | Paired accuracy difference +2.0 pp (95% CI −2.2 to +6.2 pp); illustrative regression gate **HOLD** |
+| Do valid outputs imply reliable scientific QA? | **48 actual generated responses**; Qwen returned maybe on all 24, with zero valid citation pointers | JSON compliance is not evidence validity; failure patterns matter |
+| Do repeated LLM judges agree? | **192 actual decisions**; cross-judge identity agreement **12.5%**, descriptive κ −0.034 | Repeatability, position stability, and gold-label preference are distinct |
+| Does an NLI judge establish hallucination rates? | **10/24** correct on frozen SciFact; 24 eligible generated claims scored by NLI | Low benchmark validity; generated-claim predictions are review flags, not expert-confirmed hallucinations |
 
-- Pydantic task, reference, prediction and judgment schemas; explicit feature allow-list that excludes conclusions and answer/annotator fields.
-- Public-data SHA-256 verification, official PubMedQA 500 CV / 500 test split reproduction, stratified 400 train / 100 dev partition, PMID and exact normalized question/context leakage audits.
-- Three real CPU baselines: empirical majority; question-only TF-IDF + logistic regression (v1); question + supplied abstract TF-IDF + logistic regression (v2). Temperature fit on dev only. No external model weights or API keys needed for these experiments.
-- Fixed paired test evaluation, Wilson intervals, 2,000 paired PMID bootstrap replications, exact McNemar comparison, macro-F1 and per-class recall, multiclass Brier/log loss/ECE, risk–coverage and dev-selected confidence threshold.
-- Versioned per-question predictions and evidence-pointer/execution events; failure cases (recoveries, regressions and persistent errors). Pointer validity is structural, not semantic grounding. These are traces of a QA pipeline, **not** autonomous-agent trajectories.
-- Randomized balanced-label preference audit; recorded interactive judge results; optional OpenAI-compatible HTTPS JSON API runner with schema validation, bounded retries, resumable append-only output. No keys embedded; no network paid calls were made.
-- Synthetic integrity/calibration perturbation tests; offline illustrative regression gate. 11 automated unit/integration tests passed in the reference environment.
-- Offline interactive HTML review dashboard, evaluation plots and reproducibility artifacts.
+The previous pilot used reference-derived candidate answers. Version 2 adds actual local CPU inference, a frozen balanced QA sample, repeated evaluation by two open-weight LLMs, and independently trained NLI. These experiments are **exploratory**, not a leaderboard or production-grade safety claim.
+
+![Evaluation pipeline: fixed data, CPU models, statistical and semantic evaluation, decision and audit](results/figures/evaluation_pipeline.png)
+
+## Evidence and evaluation results
+
+![Actual CPU pilot: matched QA accuracy, judge consistency, SciFact confusion matrix, and generated-claim NLI flags](results/figures/v2_overview.png)
+
+### 1. Reference benchmark (500 fixed questions)
+
+| System | Accuracy | Macro-F1 |
+|---|---:|---:|
+| Majority | 55.2% | 0.237 |
+| Question-only TF-IDF logistic regression | 54.2% | 0.349 |
+| Question + abstract sections TF-IDF logistic regression | 56.2% | 0.290 |
+
+![Per-class recall on the fixed 500-question test split: evidence-aware model gains yes recall but loses no and maybe recall](results/figures/recall.png)
+
+The evidence-aware model regressed on minority classes. A preconfigured offline gate returned **HOLD**; the accuracy gain is uncertain (exact McNemar p = 0.395). The 500-item split is imbalanced; results are not directly comparable with the balanced 24-item pilot. See [reference details](docs/REFERENCE_EXPERIMENT.md), [calibration and risk–coverage plots](results/figures/calibration_coverage.png), and [reference metrics](results/metrics.json).
+
+![Reference risk–coverage and calibration curves](results/figures/calibration_coverage.png)
+
+Controlled perturbations detected 500/500 deliberately invalid evidence pointers and verified that artificial confidence inflation worsened proper scoring rules without changing accuracy. The perturbations do not estimate real incident prevalence.
+
+### 2. Actual local generation (24 matched questions)
+
+| System (same balanced 24-item sample) | Exact accuracy | Macro-F1 | Valid cited claim |
+|---|---:|---:|---:|
+| Majority | 8/24 (33.3%) | 0.167 | — |
+| Question only | 7/24 (29.2%) | 0.254 | — |
+| Evidence aware | 7/24 (29.2%) | 0.151 | — |
+| Qwen2.5-0.5B Q4_K_M | 8/24 (33.3%) | 0.167 | 0/24 |
+| SmolLM2-360M Q8_0 | 10/24 (41.7%) | 0.415 | 24/24 |
+
+SmolLM2 − Qwen accuracy difference: +8.3 pp (95% stratified paired bootstrap CI −12.5 to +29.2 pp; exact McNemar p = 0.774). Neither model is established as superior. Both models generated valid JSON on all 24 items; all Qwen answers were maybe and no Qwen claim had an eligible citation. Model sizes, quantization, and prompt conditions differ.
+
+### 3. Repeated judge audit (actual generated candidate pairs)
+
+| Metric | Qwen judge | SmolLM2 judge |
+|---|---:|---:|
+| Total judgments | 96 | 96 |
+| Correct-label preference* | 20.8% | 54.2% |
+| Same-order repeat identity agreement | 87.5% | 20.8% |
+| Order-swapped identity agreement | 47.9% | 33.3% |
+
+*12 items where exactly one candidate has the correct gold answer (48 repeated decisions per judge). Repeat/position agreement uses all 24 eligible item clusters. Correct-label preference is not an expert overall-quality score. Qwen abstained as unjudgeable 64 times out of 96, so high repeatability does not imply validity. Full cluster-bootstrap intervals and decision counts: [v2 metrics](results/llm_extension/metrics.json).
+
+### 4. Independent evidence verification
+
+On 24 frozen balanced SciFact items, the independently trained NLI evaluator scored 10/24 (41.7%) exact accuracy, macro-F1 0.358. Six abstracts were truncated by the token limit. Of the 24 eligible SmolLM2 generated claims, NLI labeled 8 supported, 6 contradicted, and 10 insufficient. No Qwen claim had an eligible citation. **These are unvalidated model flags, not measured hallucination counts.** See [NLI metrics](results/llm_extension/nli_metrics.json).
+
+## Engineering and statistical design
+
+- **Data integrity:** verified PubMedQA hash, official 500 CV / 500 test split, 400 train / 100 dev partition, exact cross-split leakage audit and label-balanced frozen pilot IDs.
+- **Evaluation:** typed schemas, constrained JSON, held-out calibration, exact class metrics, proper scoring rules, 2,000 paired baseline resamples, 4,000 pilot item-level or stratified paired resamples, Wilson intervals and exact McNemar tests.
+- **Judge reliability:** anonymous A/B, two presentation orders, two seeds, identity mapping, abstention and tie accounting; repeats analyzed at item-cluster level.
+- **Semantic validation:** fixed NLI predictions, SciFact gold independent benchmark, valid-section gating, truncation tracking; generated claims lack expert labels.
+- **Auditability:** public per-item predictions, judge choices, frozen protocol hashes, pinned model revisions, deterministic reanalysis, verification logs, automated tests and offline dashboard.
+- **Operational relevance:** regression gate, failure-case review, separate measures of coverage, correctness, evaluation quality and evidence support.
 
 ## Reproduce
 
-Python 3.12 reference environment. Commands from package root:
+Reference environment: **Python 3.12**. CPU inference requires separate model weights; the following quick audit performs no inference or downloads of datasets/weights.
 
 ```bash
 python -m venv .venv
-# Linux/macOS: source .venv/bin/activate
+# macOS/Linux: source .venv/bin/activate
 # Windows PowerShell: .venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
+
+# Verify file hashes before any experiment
+python scripts/verify_release.py
+# Recompute v2 metric JSON from the published derived records (no models)
+python scripts/verify_release.py --reanalyse
+# Public artifact tests require no private input files
+python -m unittest discover -s tests -p "test_public_artifacts.py" -v
+python build_dashboard.py --check
+node tests/dashboard_static.cjs
+```
+
+Full baseline refit/test (only in a **separate copy** of the reference release; this regenerates outputs and local private input packets):
+
+```bash
 python run_eval.py run
 python run_eval.py audit
 python run_stress.py
-python -m unittest discover -s tests -v
-python build_dashboard.py
 python build_figures.py
+python build_portfolio_figures.py
+python build_dashboard.py
+python -m unittest discover -s tests -v
 ```
 
-The first command that runs the evaluation downloads the original PQA-L JSON from the official GitHub repository if absent; expected SHA-256 is in `config.json`. If networking fails, manually download it from https://raw.githubusercontent.com/pubmedqa/pubmedqa/master/data/ori_pqal.json into `data/ori_pqal.json`; the program verifies the hash before loading. Do not substitute a different dataset silently. The raw PubMed abstracts and full judge input packets are not redistributed in this submission; `run_eval.py run` reconstructs exact packets locally. The distribution includes derived predictions, IDs, metrics, brief original judge reasons and checksums only. Original dataset repository includes an MIT license (included in `data/upstream_LICENSE.txt`); individual abstracts may have rights held by their publishers. Cite the benchmark and use the source terms.
+The baseline runner downloads the original PubMedQA dataset if it is absent, and verifies the pinned SHA-256 before use. No API key is required. To rerun full actual LLM and NLI inference, follow [the pinned v2 protocol and CPU execution guide](docs/LLM_EXTENSION.md); this requires downloading source datasets and model artifacts. The reference pilot's full independent inference replay has not been performed. Do not mix output records from different runs.
 
-The CPU run fit 400 rows and used 100 dev rows for calibration, 500 test rows for scoring. Scores and splits should be reproducible on the pinned versions; elapsed time and platform fields vary. The interactive judge output is a frozen recorded observation, not deterministically reproducible inference. `audit` deterministically recomputes metrics against its reference key; `run` re-creates input packets and keys. No expert raters were newly recruited. The figure and dashboard builders describe the reference run and contain reference-specific narrative/labels; revise them if you change the experiment or score another judge. Dashboard interaction logic was checked against a simulated DOM; live browser rendering was not verified in the execution environment.
+**Interactive dashboard:** open the standalone HTML or the deployed GitHub Pages site. Dashboard rendering uses only published derived artifacts; no model inference, network fetches, or API keys are needed. `python build_dashboard.py` regenerates both standalone HTML and the identical `docs/index.html` Pages entrypoint. [Dashboard and release setup](docs/GITHUB_SETUP.md).
 
-### Optional new live judge experiment (not run in the reference experiment)
+**Local release verification:** 21 Python tests, simulated DOM tests, and real Chromium checks of both dashboard entrypoints at desktop and mobile sizes passed. [Verification record](results/portfolio_verification.json). GitHub Actions and GitHub Pages still require activation/verification in the public repository.
 
-Only if you have permission, API access and budget; the input is public abstract content but review your provider's data terms. Supply credentials via local environment, never commit them. Use a new output path for each provider/model/prompt run. Generated output may differ.
-
-```bash
-# Set SCIAGENT_API_KEY in environment using your secret manager.
-python run_eval.py judge-api --base-url https://YOUR_AUTHORIZED_PROVIDER/v1 \
-  --model YOUR_MODEL_ID --judgments results/judge_api_new.jsonl
-```
-
-The endpoint must accept Chat Completions JSON including response_format and temperature. The runner retries transient HTTP errors, validates every judgment and resumes completed pair IDs; keep a separate output per model and configuration. The API runner then audits its output (overwrites judge_metrics.json and judge_audit.jsonl; reference interactive output remains intact; rerun `python run_eval.py audit` to restore reference metrics). In production, make run manifests/outputs immutable and record actual provider model fingerprint, usage, latency, request IDs and retry outcomes.
-
-## Experimental protocol / interpretation
-
-**Task:** infer yes/no/maybe decision from biomedical abstract sections (excluding conclusion), with expert reference for scoring. PubMedQA is research QA, not clinical guidance. Exact duplicate checks rule out exact cross-split PMID/question/context overlaps in this split, not paraphrases, publication-family overlap, or public-data pretraining contamination. Test is fixed and public; this is not a new benchmark leaderboard submission.
-
-**Metrics:** Macro-F1 gives equal weight to the three labels. Multiclass Brier = mean sum over labels of squared probability error (unscaled, lower better); ECE uses 10 equal-width bins and top-label confidence, and is only a coarse descriptive measure. Paired bootstrap resamples the same 500 PMID indices for both systems; assumes questions are exchangeable and ignores publication/author clustering. No new tuning on test; model choices are deliberately simple and not SOTA. Selective threshold chosen on dev to target 70% coverage; ties can exceed target; test risk is not certified. Coverage curves break equal-confidence ties by PMID ordering: majority curve is not meaningful within its tied block. McNemar is two-sided exact; intervals are exploratory, not adjusted for multiple comparisons.
-
-**Gate:** v2 versus v1 must have 95% paired accuracy interval lower bound ≥ -3 pp, nonnegative macro-F1 point difference, and no per-class recall drop >5 pp. Thresholds were selected before running comparisons for illustration; not clinical safety limits. HOLD correctly flags trade-off.
-
-**Judge audit:** blinded to key during interactive scoring, one session in 3 batches of eight. 8 items per expert label, 12 items with gold option at A vs B, 12 with gold option verbose vs concise; assignments randomized. The padding contains no additional biomedical evidence. A/B preference accuracy counts abstentions as wrong; κ compares A/B/abstain selections with expert-consistent option. Gold labels are expert annotations of the *question*, not human rubric scores for the candidate response. A single response per item, no within-item position swap or same-model sensitivity replication, equal-label sampling is not population-weighted. Four disagreements are useful review examples rather than confirmed judge defects. Model familiarity/pretraining and knowledge of this audit design could affect results.
-
-**Stress tests:** deterministic out-of-range pointer injection and `p' = p^3 / sum(p^3)`. They evaluate sensitivity of metrics, not the frequency of real-world faults.
-
-## File map
+## Repository map
 
 | Path | Purpose |
 |---|---|
-| `config.json` | Declared experiment configuration and dataset checksum |
-| `run_eval.py`, `run_stress.py` | Fit/score/model comparison and controlled perturbations |
-| `src/sciagenteval/` | Validated data, baselines, metrics, rules, judge |
-| `tests/` | Unit and integration tests |
-| `build_dashboard.py`, `build_figures.py` | Reference-run dashboard and evaluation plot builders |
-| `results/data_manifest.json` | All split IDs, label sizes, leakage checks and source checksum |
-| `results/metrics.json`, `results/stress_metrics.json` | Machine-readable outcomes, calibration and gate |
-| `results/predictions.jsonl`, `results/traces.jsonl` | 1,500 paired model predictions and minimal QA traces |
-| `results/failure_cases.csv` | 500 matched items; target for error analysis |
-| `results/judge_protocol.json`, `results/judge_key.jsonl` | Prompt, sample metadata, packet hashes, references |
-| `results/judge_interactive.jsonl`, `results/judge_audit.jsonl` | Frozen real interactive output and scored audit |
-| `results/judge_metrics.json` | Judge agreement, subgroup results and limitations |
-| `results/test_log.txt`, `results/reproducibility_check.json` | Actual verification runs |
-| `SciAgentEval_Dashboard.html` | Offline review dashboard with filters and PubMed links |
+| `src/sciagenteval/` | Data, typed schemas, baselines, scoring, evaluator and inference analysis |
+| `run_eval.py`, `run_stress.py` | Reference baseline and deliberate stress tests |
+| `run_llm_extension.py`, `run_semantic_nli.py` | Actual CPU LLM generation, repeated judges and fixed NLI inference |
+| `results/` | Frozen reference results, derived prediction records, figures |
+| `results/llm_extension/` | v2 frozen protocols, hashes, model manifests, public inference records and metric JSON |
+| `dashboard/`, `build_dashboard.py` | HTML/CSS/JS source, deterministic dashboard builder |
+| `tests/`, `scripts/verify_release.py` | Unit, artifact and dashboard interaction tests; hash checks |
+| `.github/workflows/ci.yml` | Automatic public artifact audits and baseline integration tests |
+| `docs/` | Detailed methods, Pages entrypoint and publication setup |
 
-## Citation and use
+## Limitations and next research steps
 
-Please cite the project using [CITATION.cff](CITATION.cff) (also accessible through GitHub's citation feature after publication). A suggested citation is:
+This is a small independent portfolio prototype, not a clinical tool or autonomous-agent benchmark. Exact duplicate audits do not exclude paraphrases or pretraining overlap. Balanced pilot metrics are not population prevalence estimates. Small quantized models and shared generator/judge identities limit generalization; nominal intervals are exploratory and not multiplicity-adjusted. NLI is general-domain and used at cited-section granularity, not validated expert claim truth. Optional generative semantic judging was deferred due to compute scope before judge/NLI outcomes were inspected.
 
-> Kim, Minnkyung. (2026). *SciAgentEval: A reproducible statistical evaluation prototype for scientific AI systems* (Version 1.0.0) [Software portfolio; AI-assisted implementation and experiments].
+Next: larger model families, power-informed holdouts, human claim and pair-quality annotations, independent judges, scientific passage retrieval, and evaluation of long-horizon tool-use trajectories. Do not mistake reproducible metric reanalysis for an independent rerun of model inference.
 
-See [NOTICE.md](NOTICE.md) for attribution, scope of rights and third-party materials. No general open-source license is granted by this repository. Public visibility is provided for review and reproducibility; do not misrepresent the work or results as your own. GitHub's applicable platform terms and third-party licenses remain in effect.
+## Attribution, citation and data sources
 
-## References
+**Minnkyung Kim** is the project owner and maintainer. Implementation, reference experiments and documentation were developed with ChatGPT assistance; this is not a representation that Minnkyung personally authored every line or independently ran every experiment. Independent portfolio, not affiliated with Risorius or NOE.
 
-1. Jin, Q., Dhingra, B., Liu, Z., Cohen, W. W., & Lu, X. (2019). PubMedQA: A Dataset for Biomedical Research Question Answering. EMNLP-IJCNLP, 2567–2577. https://aclanthology.org/D19-1259/ ; https://github.com/pubmedqa/pubmedqa
-2. Zheng, L., et al. (2023). Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena. NeurIPS Datasets and Benchmarks. https://arxiv.org/abs/2306.05685
-3. FutureHouse. LAB-Bench (2024), scientific research capability benchmark. https://github.com/Future-House/LAB-Bench — relevant extension, not evaluated here.
-4. Risorius. AI Evaluation Engineer listing and NOE description (reviewed Dec 16, 2026). https://www.wanted.co.kr/wd/403242 ; https://www.risorius.kr/ — motivation only; no internal data or proprietary system access.
+Please cite [CITATION.cff](CITATION.cff). See [NOTICE.md](NOTICE.md) for copyright, attribution scope and upstream rights. Public access is for review and reproduction; no general open-source license is granted for original repository content. Private reports, raw abstracts, full judge input packets, raw generated claims, model weights and credentials are excluded.
+
+- Jin et al. (2019), [PubMedQA](https://aclanthology.org/D19-1259/).
+- Wadden et al. (2020), [SciFact](https://aclanthology.org/2020.emnlp-main.609/).
+- Zheng et al. (2023), [Judging LLM-as-a-Judge](https://arxiv.org/abs/2306.05685).
+- Pinned Qwen, SmolLM2 and NLI model revisions and licenses are documented in [LLM_EXTENSION.md](docs/LLM_EXTENSION.md) and model manifests.
