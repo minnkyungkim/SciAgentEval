@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you reference this project, please use this citation and acknowledge its AI-assisted implementation and experiments."
+title: "SciAgentEval: A reproducible statistical evaluation prototype for scientific AI systems"
+type: software
+authors:
+  - family-names: Kim
+    given-names: Minnkyung
+version: 1.0.0
+abstract: "Independent research portfolio maintained by Minnkyung Kim. The implementation, reference experiments and documentation were developed with ChatGPT assistance. Evaluates biomedical research QA using statistical comparison, uncertainty metrics, evidence-pointer checks and an exploratory LLM judge audit."
+keywords:
+  - AI evaluation
+  - statistical evaluation
+  - scientific AI
+  - reproducibility
+  - uncertainty calibration
+  - LLM-as-a-Judge

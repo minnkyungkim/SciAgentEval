@@ -1,0 +1,8 @@
+[project]
+name = "sciagenteval"
+version = "1.0.0"
+description = "Statistical evaluation and judge audit for biomedical research QA"
+requires-python = ">=3.11"
+maintainers = [{name = "Minnkyung Kim"}]
+[tool.setuptools.packages.find]
+where = ["src"]

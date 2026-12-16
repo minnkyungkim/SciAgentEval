@@ -1,0 +1,34 @@
+{
+  "all_reproduced": true,
+  "files": {
+    "data_manifest.json": {
+      "sha256": "33f90645e2807c1d82655f41c1efe7250d7826d3d32340c870ad90ba24b5312c",
+      "matches": true
+    },
+    "predictions.jsonl": {
+      "sha256": "773b37cc9e87c02ee554bd124fc6f704540732807c6a96559c8a8e85bedeab02",
+      "matches": true
+    },
+    "traces.jsonl": {
+      "sha256": "b63d080c9cb1c3c7143d4c7823a2e5aa854c81578a69425268c36d37141bba85",
+      "matches": true
+    },
+    "failure_cases.csv": {
+      "sha256": "58f95821ed5b8f8265c5e2879cc4c088a64db83aa76a60deb777ebaf81b2af1b",
+      "matches": true
+    },
+    "judge_protocol.json": {
+      "sha256": "10820e4472f2afa4b81935c546e9838d7762692cd3db1429b4e6e0d6571f042f",
+      "matches": true
+    },
+    "judge_key.jsonl": {
+      "sha256": "405b2faed5d69ef441062c163e6bb898151cbfd3f36b2457e4f3cd7d621a579c",
+      "matches": true
+    },
+    "judge_inputs.private.jsonl": {
+      "sha256": "4d8c01d7cc9c2968606f756678fc144387af4e500dea03860dd2606eb42b468f",
+      "matches": true
+    }
+  },
+  "scope": "Deterministic data and prediction artifacts reproduced on same runtime; timing fields and conversational inference are not rerun."
+}

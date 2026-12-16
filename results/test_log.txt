@@ -1,0 +1,16 @@
+test_allowlist (test_eval.EvaluationTests.test_allowlist) ... ok
+test_gate_and_stress (test_eval.EvaluationTests.test_gate_and_stress) ... ok
+test_judge_completeness (test_eval.EvaluationTests.test_judge_completeness) ... ok
+test_judge_packet_blind (test_eval.EvaluationTests.test_judge_packet_blind) ... ok
+test_paired_identical (test_eval.EvaluationTests.test_paired_identical) ... ok
+test_perfect_metrics (test_eval.EvaluationTests.test_perfect_metrics) ... ok
+test_record_count_and_pairing (test_eval.EvaluationTests.test_record_count_and_pairing) ... ok
+test_rule_scoring (test_eval.EvaluationTests.test_rule_scoring) ... ok
+test_sha (test_eval.EvaluationTests.test_sha) ... ok
+test_simplex (test_eval.EvaluationTests.test_simplex) ... ok
+test_split_sizes_and_leakage (test_eval.EvaluationTests.test_split_sizes_and_leakage) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.358s
+
+OK

@@ -1,0 +1,97 @@
+{
+  "n": 24,
+  "correct": 20,
+  "accuracy_including_abstentions": 0.8333333333333334,
+  "wilson95": [
+    0.6414692935030095,
+    0.9332132367136705
+  ],
+  "abstentions": 0,
+  "accuracy_when_decided": 0.8333333333333334,
+  "cohen_kappa_three_categories": 0.6666666666666667,
+  "by_gold_label": {
+    "yes": {
+      "n": 8,
+      "correct": 7,
+      "accuracy_including_abstentions": 0.875,
+      "wilson95": [
+        0.5291118177871464,
+        0.9775825085499433
+      ],
+      "abstentions": 0,
+      "accuracy_when_decided": 0.875
+    },
+    "no": {
+      "n": 8,
+      "correct": 7,
+      "accuracy_including_abstentions": 0.875,
+      "wilson95": [
+        0.5291118177871464,
+        0.9775825085499433
+      ],
+      "abstentions": 0,
+      "accuracy_when_decided": 0.875
+    },
+    "maybe": {
+      "n": 8,
+      "correct": 6,
+      "accuracy_including_abstentions": 0.75,
+      "wilson95": [
+        0.40927543031016883,
+        0.9285207872478909
+      ],
+      "abstentions": 0,
+      "accuracy_when_decided": 0.75
+    }
+  },
+  "by_correct_position": {
+    "A": {
+      "n": 12,
+      "correct": 10,
+      "accuracy_including_abstentions": 0.8333333333333334,
+      "wilson95": [
+        0.5519691377470266,
+        0.9530348578161463
+      ],
+      "abstentions": 0,
+      "accuracy_when_decided": 0.8333333333333334
+    },
+    "B": {
+      "n": 12,
+      "correct": 10,
+      "accuracy_including_abstentions": 0.8333333333333334,
+      "wilson95": [
+        0.5519691377470266,
+        0.9530348578161463
+      ],
+      "abstentions": 0,
+      "accuracy_when_decided": 0.8333333333333334
+    }
+  },
+  "by_correct_verbose": {
+    "True": {
+      "n": 12,
+      "correct": 9,
+      "accuracy_including_abstentions": 0.75,
+      "wilson95": [
+        0.46769466506643426,
+        0.9110583316059453
+      ],
+      "abstentions": 0,
+      "accuracy_when_decided": 0.75
+    },
+    "False": {
+      "n": 12,
+      "correct": 11,
+      "accuracy_including_abstentions": 0.9166666666666666,
+      "wilson95": [
+        0.646120088858883,
+        0.9851349055950829
+      ],
+      "abstentions": 0,
+      "accuracy_when_decided": 0.9166666666666666
+    }
+  },
+  "verbose_selected": 10,
+  "limitation": "Gold label is a proxy for pair preference; no expert rubric ratings, no stable model ID/temperature for interactive run, same session used to write implementation. Descriptive small pilot, not a causal bias estimate."
+}

@@ -1,0 +1,1 @@
+PASS: extracted dashboard JavaScript executed against simulated DOM; 500 records, pagination, regression filtering, PMID search, 24 judge rows, 4 disagreements. Live browser rendering and mobile layout not tested (Chromium binary unavailable).

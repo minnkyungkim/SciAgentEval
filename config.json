@@ -1,0 +1,9 @@
+{
+  "protocol_version": "1.0.0",
+  "data_sha256": "8b3276be8942ebbd77f3ddcda12c1749bf0e490045a736fd8438ee40cf37a41d",
+  "seed": 20261216,
+  "bootstrap_replicates": 2000,
+  "pilot_pairs_per_label": 8,
+  "dev_target_coverage": 0.70,
+  "gate": {"accuracy_noninferiority_margin": 0.03, "macro_f1_min_delta": 0.0, "per_class_recall_tolerance": 0.05}
+}

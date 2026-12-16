@@ -1,0 +1,22 @@
+{
+  "n": 500,
+  "invalid_citation_injection": {
+    "original_valid": 500,
+    "corrupted_valid": 0,
+    "injected_invalid_detected": 500,
+    "label_accuracy_before": 0.562,
+    "label_accuracy_after": 0.562
+  },
+  "confidence_inflation": {
+    "method": "p^3 / sum(p^3); argmax invariant",
+    "accuracy_before": 0.562,
+    "accuracy_after": 0.562,
+    "brier_before": 0.5576503934290415,
+    "brier_after": 0.6493635006711471,
+    "log_loss_before": 0.9225180175193559,
+    "log_loss_after": 1.224489487252144,
+    "ece_before": 0.03721671411412225,
+    "ece_after": 0.23472406471532967
+  },
+  "scope": "Synthetic controlled perturbations applied to actual model outputs; not evidence of real agent vulnerabilities or semantic citation verification."
+}
