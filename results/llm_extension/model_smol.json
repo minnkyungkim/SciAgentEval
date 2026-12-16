@@ -1,0 +1,20 @@
+{
+  "model": "smol",
+  "repo": "HuggingFaceTB/SmolLM2-360M-Instruct-GGUF",
+  "revision": "593b5a2e04c8f3e4ee880263f93e0bd2901ad47f",
+  "filename": "smollm2-360m-instruct-q8_0.gguf",
+  "local": "smollm2-360m-q8.gguf",
+  "quantization": "Q8_0",
+  "sha256": "48ab3034d0dd401fbc721eb1df3217902fee7dab9078992d66431f09b7750201",
+  "bytes": 386404992,
+  "llama_cpp_python": "0.3.38",
+  "python": "3.12.16",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "runtime": {
+    "n_ctx": 4096,
+    "n_threads": 4,
+    "n_batch": 128,
+    "n_gpu_layers": 0,
+    "llama_cpp_python": "0.3.38"
+  }
+}

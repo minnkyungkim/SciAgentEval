@@ -5,7 +5,7 @@
 - **Development year:** 2026
 
 This is an independent research portfolio project. The implementation,
-reference experiments, recorded interactive judge pilot, and documentation were
+reference experiments, recorded interactive judge pilot, v2 local CPU inference, and documentation were
 developed with ChatGPT assistance. The project attribution identifies its
 owner and maintainer; it does not assert that Minnkyung Kim personally wrote
 each line of code or independently performed every recorded experiment.
@@ -34,3 +34,5 @@ are not distributed. No affiliation with Risorius or NOE is claimed.
 
 The employer-facing technical reports (including their reconstruction sources)
 are private materials and are intentionally excluded from this public repository.
+
+Version 2 additionally uses SciFact (Wadden et al., 2020), Qwen2.5-0.5B-Instruct, SmolLM2-360M-Instruct and cross-encoder/nli-MiniLM2-L6-H768. Model weights, SciFact source corpus and raw generated claims are not distributed; see docs/LLM_EXTENSION.md for upstream sources and exact revisions. No ownership is asserted over these third-party assets.

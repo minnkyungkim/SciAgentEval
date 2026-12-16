@@ -1,0 +1,13 @@
+{
+  "status": "reference artifacts verified locally after inference",
+  "actual_generation_rows": 48,
+  "actual_pair_judgment_rows": 192,
+  "actual_independent_nli_rows": 48,
+  "all_generation_response_and_claim_hashes_verified_against_private_logs": true,
+  "all_pair_prompt_hashes_and_sampling_seeds_verified_against_private_logs": true,
+  "deterministic_reanalysis_sha256_match_for_both_metric_files": true,
+  "python_unit_tests_passed": 16,
+  "legacy_dashboard_static_dom_test_passed": true,
+  "legacy_dashboard_live_browser_test": "not run",
+  "independent_full_inference_rerun": "not run; pinned artifacts and replay commands provided"
+}

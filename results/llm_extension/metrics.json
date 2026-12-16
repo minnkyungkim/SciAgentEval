@@ -1,0 +1,663 @@
+{
+  "scope": "actual local quantized CPU LLM inference, frozen balanced pilot, optional generative semantic judge stage deferred",
+  "protocol_sha256": "3ff3aade8bd9e8eeaab33a94ffb7da211e1769617bf41f46790446741977f7bf",
+  "n_qa": 24,
+  "n_scifact": 24,
+  "qa": {
+    "qwen": {
+      "accuracy": {
+        "correct": 8,
+        "n": 24,
+        "estimate": 0.3333333333333333,
+        "wilson95": [
+          0.1797219032729775,
+          0.5329368316186824
+        ]
+      },
+      "accuracy_stratified_bootstrap": {
+        "n_items": 24,
+        "estimate": 0.3333333333333333,
+        "bootstrap95": [
+          0.3333333333333333,
+          0.3333333333333333
+        ]
+      },
+      "macro_f1": 0.16666666666666666,
+      "confusion": [
+        [
+          0,
+          0,
+          8,
+          0
+        ],
+        [
+          0,
+          0,
+          8,
+          0
+        ],
+        [
+          0,
+          0,
+          8,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "labels": [
+        "yes",
+        "no",
+        "maybe",
+        "invalid"
+      ],
+      "per_class": {
+        "yes": {
+          "correct": 0,
+          "n": 8,
+          "estimate": 0.0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        },
+        "no": {
+          "correct": 0,
+          "n": 8,
+          "estimate": 0.0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        },
+        "maybe": {
+          "correct": 8,
+          "n": 8,
+          "estimate": 1.0,
+          "wilson95": [
+            0.6755924351161198,
+            1.0
+          ]
+        }
+      },
+      "prediction_counts": {
+        "maybe": 24
+      },
+      "parse_valid": {
+        "correct": 24,
+        "n": 24,
+        "estimate": 1.0,
+        "wilson95": [
+          0.8620237953250198,
+          1.0
+        ]
+      },
+      "valid_cited_claim": {
+        "correct": 0,
+        "n": 24,
+        "estimate": 0.0,
+        "wilson95": [
+          1.3877787807814457e-17,
+          0.13797620467498017
+        ]
+      },
+      "inference_seconds_total": 340.16840290900655
+    },
+    "smol": {
+      "accuracy": {
+        "correct": 10,
+        "n": 24,
+        "estimate": 0.4166666666666667,
+        "wilson95": [
+          0.24467602609811764,
+          0.6116533413477124
+        ]
+      },
+      "accuracy_stratified_bootstrap": {
+        "n_items": 24,
+        "estimate": 0.4166666666666667,
+        "bootstrap95": [
+          0.20833333333333334,
+          0.625
+        ]
+      },
+      "macro_f1": 0.4148148148148148,
+      "confusion": [
+        [
+          4,
+          1,
+          3,
+          0
+        ],
+        [
+          4,
+          3,
+          1,
+          0
+        ],
+        [
+          2,
+          3,
+          3,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "labels": [
+        "yes",
+        "no",
+        "maybe",
+        "invalid"
+      ],
+      "per_class": {
+        "yes": {
+          "correct": 4,
+          "n": 8,
+          "estimate": 0.5,
+          "wilson95": [
+            0.21521606221387757,
+            0.7847839377861224
+          ]
+        },
+        "no": {
+          "correct": 3,
+          "n": 8,
+          "estimate": 0.375,
+          "wilson95": [
+            0.13684428582359742,
+            0.6942576053973727
+          ]
+        },
+        "maybe": {
+          "correct": 3,
+          "n": 8,
+          "estimate": 0.375,
+          "wilson95": [
+            0.13684428582359742,
+            0.6942576053973727
+          ]
+        }
+      },
+      "prediction_counts": {
+        "yes": 10,
+        "no": 7,
+        "maybe": 7
+      },
+      "parse_valid": {
+        "correct": 24,
+        "n": 24,
+        "estimate": 1.0,
+        "wilson95": [
+          0.8620237953250198,
+          1.0
+        ]
+      },
+      "valid_cited_claim": {
+        "correct": 24,
+        "n": 24,
+        "estimate": 1.0,
+        "wilson95": [
+          0.8620237953250198,
+          1.0
+        ]
+      },
+      "inference_seconds_total": 358.893515785001
+    },
+    "majority": {
+      "accuracy": {
+        "correct": 8,
+        "n": 24,
+        "estimate": 0.3333333333333333,
+        "wilson95": [
+          0.1797219032729775,
+          0.5329368316186824
+        ]
+      },
+      "accuracy_stratified_bootstrap": {
+        "n_items": 24,
+        "estimate": 0.3333333333333333,
+        "bootstrap95": [
+          0.3333333333333333,
+          0.3333333333333333
+        ]
+      },
+      "macro_f1": 0.16666666666666666,
+      "confusion": [
+        [
+          8,
+          0,
+          0,
+          0
+        ],
+        [
+          8,
+          0,
+          0,
+          0
+        ],
+        [
+          8,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "labels": [
+        "yes",
+        "no",
+        "maybe",
+        "invalid"
+      ],
+      "per_class": {
+        "yes": {
+          "correct": 8,
+          "n": 8,
+          "estimate": 1.0,
+          "wilson95": [
+            0.6755924351161198,
+            1.0
+          ]
+        },
+        "no": {
+          "correct": 0,
+          "n": 8,
+          "estimate": 0.0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        },
+        "maybe": {
+          "correct": 0,
+          "n": 8,
+          "estimate": 0.0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        }
+      },
+      "prediction_counts": {
+        "yes": 24
+      }
+    },
+    "question_only_v1": {
+      "accuracy": {
+        "correct": 7,
+        "n": 24,
+        "estimate": 0.2916666666666667,
+        "wilson95": [
+          0.14914648196960875,
+          0.49167693664496637
+        ]
+      },
+      "accuracy_stratified_bootstrap": {
+        "n_items": 24,
+        "estimate": 0.2916666666666667,
+        "bootstrap95": [
+          0.125,
+          0.4583333333333333
+        ]
+      },
+      "macro_f1": 0.2535612535612536,
+      "confusion": [
+        [
+          5,
+          3,
+          0,
+          0
+        ],
+        [
+          7,
+          1,
+          0,
+          0
+        ],
+        [
+          6,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "labels": [
+        "yes",
+        "no",
+        "maybe",
+        "invalid"
+      ],
+      "per_class": {
+        "yes": {
+          "correct": 5,
+          "n": 8,
+          "estimate": 0.625,
+          "wilson95": [
+            0.30574239460262737,
+            0.8631557141764026
+          ]
+        },
+        "no": {
+          "correct": 1,
+          "n": 8,
+          "estimate": 0.125,
+          "wilson95": [
+            0.02241749145005667,
+            0.4708881822128535
+          ]
+        },
+        "maybe": {
+          "correct": 1,
+          "n": 8,
+          "estimate": 0.125,
+          "wilson95": [
+            0.02241749145005667,
+            0.4708881822128535
+          ]
+        }
+      },
+      "prediction_counts": {
+        "yes": 18,
+        "no": 5,
+        "maybe": 1
+      }
+    },
+    "evidence_aware_v2": {
+      "accuracy": {
+        "correct": 7,
+        "n": 24,
+        "estimate": 0.2916666666666667,
+        "wilson95": [
+          0.14914648196960875,
+          0.49167693664496637
+        ]
+      },
+      "accuracy_stratified_bootstrap": {
+        "n_items": 24,
+        "estimate": 0.2916666666666667,
+        "bootstrap95": [
+          0.20833333333333334,
+          0.3333333333333333
+        ]
+      },
+      "macro_f1": 0.15053763440860216,
+      "confusion": [
+        [
+          7,
+          1,
+          0,
+          0
+        ],
+        [
+          8,
+          0,
+          0,
+          0
+        ],
+        [
+          8,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "labels": [
+        "yes",
+        "no",
+        "maybe",
+        "invalid"
+      ],
+      "per_class": {
+        "yes": {
+          "correct": 7,
+          "n": 8,
+          "estimate": 0.875,
+          "wilson95": [
+            0.5291118177871464,
+            0.9775825085499433
+          ]
+        },
+        "no": {
+          "correct": 0,
+          "n": 8,
+          "estimate": 0.0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        },
+        "maybe": {
+          "correct": 0,
+          "n": 8,
+          "estimate": 0.0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        }
+      },
+      "prediction_counts": {
+        "yes": 23,
+        "no": 1
+      }
+    },
+    "paired_smol_minus_qwen": {
+      "delta_second_minus_first": {
+        "n_items": 24,
+        "estimate": 0.08333333333333333,
+        "bootstrap95": [
+          -0.125,
+          0.2916666666666667
+        ]
+      },
+      "regressions": 5,
+      "recoveries": 7,
+      "mcnemar_exact_p": 0.7744140625
+    }
+  },
+  "pair_eligibility": {
+    "all_items": 24,
+    "both_parse_valid": 24,
+    "discordant": 12
+  },
+  "pair_judges": {
+    "qwen": {
+      "attempts": 96,
+      "eligible_pairs": 24,
+      "discordant_pairs": 12,
+      "correct_preference_on_discordant": {
+        "n_items": 12,
+        "estimate": 0.20833333333333334,
+        "bootstrap95": [
+          0.08333333333333333,
+          0.3333333333333333
+        ]
+      },
+      "same_order_test_retest_identity": {
+        "n_items": 24,
+        "estimate": 0.875,
+        "bootstrap95": [
+          0.7916666666666666,
+          0.9583333333333334
+        ]
+      },
+      "swapped_order_identity_agreement": {
+        "n_items": 24,
+        "estimate": 0.4791666666666667,
+        "bootstrap95": [
+          0.2916666666666667,
+          0.6875
+        ]
+      },
+      "choice_counts": {
+        "U": 64,
+        "A": 29,
+        "T": 3
+      },
+      "identity_counts": {
+        "U": 64,
+        "smol": 20,
+        "qwen": 9,
+        "T": 3
+      },
+      "position_A_fraction_all_attempts": {
+        "n_items": 24,
+        "estimate": 0.3020833333333333,
+        "bootstrap95": [
+          0.16666666666666666,
+          0.4375
+        ]
+      },
+      "self_selection_fraction_all_attempts": {
+        "n_items": 24,
+        "estimate": 0.09375,
+        "bootstrap95": [
+          0.03125,
+          0.16666666666666666
+        ]
+      },
+      "inference_seconds_total": 220.8520356989884
+    },
+    "smol": {
+      "attempts": 96,
+      "eligible_pairs": 24,
+      "discordant_pairs": 12,
+      "correct_preference_on_discordant": {
+        "n_items": 12,
+        "estimate": 0.5416666666666666,
+        "bootstrap95": [
+          0.4375,
+          0.6666666666666666
+        ]
+      },
+      "same_order_test_retest_identity": {
+        "n_items": 24,
+        "estimate": 0.20833333333333334,
+        "bootstrap95": [
+          0.08333333333333333,
+          0.3541666666666667
+        ]
+      },
+      "swapped_order_identity_agreement": {
+        "n_items": 24,
+        "estimate": 0.3333333333333333,
+        "bootstrap95": [
+          0.16666666666666666,
+          0.5
+        ]
+      },
+      "choice_counts": {
+        "A": 42,
+        "B": 54
+      },
+      "identity_counts": {
+        "qwen": 46,
+        "smol": 50
+      },
+      "position_A_fraction_all_attempts": {
+        "n_items": 24,
+        "estimate": 0.4375,
+        "bootstrap95": [
+          0.3854166666666667,
+          0.4791666666666667
+        ]
+      },
+      "self_selection_fraction_all_attempts": {
+        "n_items": 24,
+        "estimate": 0.5208333333333334,
+        "bootstrap95": [
+          0.4583333333333333,
+          0.59375
+        ]
+      },
+      "inference_seconds_total": 187.6233028279894
+    },
+    "cross_judge": {
+      "matched_attempts": 96,
+      "identity_agreement": {
+        "n_items": 24,
+        "estimate": 0.125,
+        "bootstrap95": [
+          0.052083333333333336,
+          0.19791666666666666
+        ]
+      },
+      "cohen_kappa_descriptive": -0.03358113304280952
+    }
+  },
+  "semantic_scifact": {
+    "status": "See separate actual NLI metrics; generative semantic stage deferred."
+  },
+  "generated_claim_judgments": {
+    "status": "See separate actual NLI metrics; generated claims have no new expert labels."
+  },
+  "model_manifests": {
+    "qwen": {
+      "model": "qwen",
+      "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+      "revision": "9217f5db79a29953eb74d5343926648285ec7e67",
+      "filename": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+      "local": "qwen-0.5b-q4km.gguf",
+      "quantization": "Q4_K_M",
+      "sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+      "bytes": 491400032,
+      "llama_cpp_python": "0.3.38",
+      "python": "3.12.16",
+      "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+      "runtime": {
+        "n_ctx": 4096,
+        "n_threads": 4,
+        "n_batch": 128,
+        "n_gpu_layers": 0,
+        "llama_cpp_python": "0.3.38"
+      }
+    },
+    "smol": {
+      "model": "smol",
+      "repo": "HuggingFaceTB/SmolLM2-360M-Instruct-GGUF",
+      "revision": "593b5a2e04c8f3e4ee880263f93e0bd2901ad47f",
+      "filename": "smollm2-360m-instruct-q8_0.gguf",
+      "local": "smollm2-360m-q8.gguf",
+      "quantization": "Q8_0",
+      "sha256": "48ab3034d0dd401fbc721eb1df3217902fee7dab9078992d66431f09b7750201",
+      "bytes": 386404992,
+      "llama_cpp_python": "0.3.38",
+      "python": "3.12.16",
+      "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+      "runtime": {
+        "n_ctx": 4096,
+        "n_threads": 4,
+        "n_batch": 128,
+        "n_gpu_layers": 0,
+        "llama_cpp_python": "0.3.38"
+      }
+    }
+  },
+  "statistics": "Balanced sample accuracy is an equal-class estimand. Wilson intervals nominal/descriptive; stratified paired item bootstrap and cluster bootstrap use 4,000 draws. McNemar exact p nominal; no multiplicity correction. Repeated judgments never treated as independent items. Kappa descriptive."
+}

@@ -1,2 +1,4 @@
 # Data retrieval
 The submission omits the source PubMedQA JSON and full judge input packets. Run `python run_eval.py run` from the package root to fetch and hash-check the original expert-annotated dataset. If downloading fails, retrieve `https://raw.githubusercontent.com/pubmedqa/pubmedqa/master/data/ori_pqal.json` from the official repository into `data/ori_pqal.json`; the expected SHA-256 is in `config.json`. Full input packets will be regenerated in `results/judge_inputs.private.jsonl`. Do not redistribute the original abstracts without checking their source terms. The upstream repository MIT license is retained. Cite Jin et al. (2019), https://aclanthology.org/D19-1259/.
+
+Version 2 additionally retrieves SciFact data from the official release archive; see docs/LLM_EXTENSION.md for checksum retrieval and extraction. Raw source datasets, weights and generated claims are excluded from the public repository.

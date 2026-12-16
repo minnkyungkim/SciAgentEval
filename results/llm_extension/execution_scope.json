@@ -1,0 +1,11 @@
+{
+  "frozen_utc": "2026-12-16T14:06:42Z",
+  "parent_protocol_sha256": "3ff3aade8bd9e8eeaab33a94ffb7da211e1769617bf41f46790446741977f7bf",
+  "nli_protocol_sha256": "add63ca181922274d979aa49113a2a6ba438e6f3a509e671cb891ca7eb7828e5",
+  "scope": "core completion priority",
+  "reason": "Measured CPU inference latency and compute feasibility (no judge or NLI outcomes inspected). Prioritize all original 24 QA items and all repeated two-judge pair comparisons (2 seeds x 2 orders). Use independently trained NLI for all SciFact benchmark and eligible generated claims. LLM semantic classification is optional secondary extension, not required for core, and must not be described as completed unless actual files are complete.",
+  "generation": "unchanged",
+  "pair_judge": "unchanged: all eligible pairs, two judges, 2 seeds x 2 orders",
+  "primary_semantic": "independent NLI baseline evaluated on same 24 preselected SciFact pairs and all parse-valid generated claims with valid cited section",
+  "other_semantic": "optional LLM semantic judgments, deferred; original full-scope protocol retained"
+}

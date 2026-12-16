@@ -5,8 +5,8 @@ type: software
 authors:
   - family-names: Kim
     given-names: Minnkyung
-version: 1.0.0
-abstract: "Independent research portfolio maintained by Minnkyung Kim. The implementation, reference experiments and documentation were developed with ChatGPT assistance. Evaluates biomedical research QA using statistical comparison, uncertainty metrics, evidence-pointer checks and an exploratory LLM judge audit."
+version: 2.0.0
+abstract: "Independent research portfolio maintained by Minnkyung Kim. The implementation, reference experiments and documentation were developed with ChatGPT assistance. Evaluates biomedical research QA using statistical comparison, uncertainty metrics, evidence-pointer checks and actual local open-weight LLM inference, repeated judge audits and an independent scientific NLI baseline."
 keywords:
   - AI evaluation
   - statistical evaluation

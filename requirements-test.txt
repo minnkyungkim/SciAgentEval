@@ -1,0 +1,2 @@
+# Optional browser integration testing (requires Chromium).
+playwright==1.62.0

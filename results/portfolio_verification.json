@@ -1,0 +1,17 @@
+{
+  "release": "2.0.0",
+  "date": "2026-12-17",
+  "scope": "Local release preparation; original experiment records preserved",
+  "python_unit_tests": {"count": 21, "status": "PASS"},
+  "simulated_dom": {"status": "PASS", "explorers": 5, "checks": ["filtering", "paging", "empty states", "identical HTML copies"]},
+  "real_browser": {
+    "status": "PASS",
+    "browser": "Chromium 158.0.8127.0",
+    "viewports": ["1440x900", "390x844"],
+    "entrypoints": ["SciAgentEval_Dashboard.html", "docs/index.html"],
+    "checks": ["interactive filter results", "pagination", "empty state", "legacy judge explorer", "responsive viewport", "no unexpected external requests", "no JavaScript errors"]
+  },
+  "github_actions": "Configured; remote run unverified",
+  "github_pages": "Prepared; deployment unverified",
+  "new_llm_or_nli_inference": false
+}

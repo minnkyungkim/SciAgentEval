@@ -1,0 +1,4 @@
+# CPU inference (install a compatible llama-cpp-python wheel or build from source)
+llama-cpp-python==0.3.38
+onnxruntime==1.32.0
+tokenizers==0.22.2

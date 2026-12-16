@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="Minnkyung Kim">
+<meta name="description" content="SciAgentEval: reproducible statistical evaluation of scientific AI outputs and evaluator reliability.">
+<title>SciAgentEval | Evaluation Review v2</title>
+<style>$style</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="mast"><div class="brand">SciAgentEval <span>v2 · reference artifacts</span></div><a class="subtle" href="https://github.com/minnkyungkim/SciAgentEval">View source on GitHub</a></div>
+  <div class="hero"><div><h1>Evaluate the model.<br>Then evaluate the evaluator.</h1><p>Statistical evaluation of biomedical research QA, repeated LLM-as-a-judge decisions, and scientific evidence verification.</p><p class="claim">Accuracy, evaluator consistency, and valid evidence are not interchangeable.</p></div>
+  <aside class="hero-aside"><strong>Independent research portfolio</strong><p>Minnkyung Kim · Project owner and maintainer<br>December 2026 · Actual CPU reference runs<br>AI-assisted implementation and experiments · Not clinical or deployment validation</p></aside></div>
+</div></header>
+<nav aria-label="Dashboard sections"><div class="nav-inner"><a href="#overview">Overview</a><a href="#baseline">Reference baseline</a><a href="#generation">LLM generation</a><a href="#judges">Judge reliability</a><a href="#grounding">Evidence verification</a><a href="#reproducibility">Reproducibility</a></div></nav>
+<main class="wrap">
+<section id="overview" class="section">
+<div class="section-heading"><div><div class="section-index">Research summary</div><h2>Results at a glance</h2></div><p>Three distinct evaluation scopes · do not pool denominators</p></div>
+<div class="kpis">$kpis</div>
+<div class="grid">$overview</div>
+</section>
+<section id="baseline" class="section">
+<div class="section-heading"><div><div class="section-index">01 / Original benchmark</div><h2>Statistical reference experiment</h2></div><p>500 fixed PubMedQA test questions</p></div>
+<div class="grid">$baseline</div>
+<div class="grid">$stress</div>
+<div class="panel">
+<h3>Explore paired model changes</h3><p class="note">Matched original test set. Select outcome or expert label, or look up a PMID.</p>
+<div class="filters"><label>Outcome<select id="change"><option value="">All outcomes</option><option value="regressed">Regressed</option><option value="recovered">Recovered</option><option value="persistent_error">Persistent error</option><option value="both_correct">Both correct</option></select></label><label>Expert label<select id="label"><option value="">All labels</option><option>yes</option><option>no</option><option>maybe</option></select></label><label>PMID search<input id="search" placeholder="e.g. 19546588"></label></div>
+<div class="tablewrap"><table><thead><tr><th>PMID</th><th>Gold</th><th>Question only</th><th>Evidence aware</th><th>Outcome</th></tr></thead><tbody id="caseRows"></tbody></table></div>
+<div class="pager"><span id="caseCount" aria-live="polite"></span><div><button id="prev">Previous</button> <button id="next">Next</button></div></div>
+</div>
+<details class="panel"><summary>Legacy interactive judge pilot: a distinct reference-derived task</summary>$legacy
+<div class="filters"><label>Agreement<select id="judgeFilter"><option value="">All pairs</option><option value="incorrect">Disagreements</option><option value="correct">Agreements</option></select></label></div>
+<div class="tablewrap"><table><thead><tr><th>Pair / PMID</th><th>Choice</th><th>Reference option</th><th>Confidence</th><th>Evidence index</th><th>Recorded paraphrased reason</th></tr></thead><tbody id="judgeRows"></tbody></table></div>
+</details>
+</section>
+<section id="generation" class="section">
+<div class="section-heading"><div><div class="section-index">02 / Actual open-weight inference</div><h2>Generated QA responses</h2></div><p>24 balanced questions × 2 small CPU LLMs</p></div>
+<div class="grid">$generation</div>
+<div class="panel">
+<h3>Explore actual generation records</h3><p class="note">No raw claims or abstracts are published; these rows expose the scored labels and structural citation checks only.</p>
+<div class="filters"><label>Generator<select id="genModel"><option value="">Both models</option><option value="qwen">Qwen</option><option value="smol">SmolLM2</option></select></label><label>Answer status<select id="genCorrect"><option value="">All answers</option><option value="correct">Exact match</option><option value="incorrect">Wrong / invalid</option></select></label><label>Citation<select id="genCitation"><option value="">All citations</option><option value="valid">Valid pointer</option><option value="invalid">Invalid / absent</option></select></label><label>PMID search<input id="genSearch" placeholder="Filter PMID"></label></div>
+<div class="tablewrap"><table><thead><tr><th>PMID</th><th>Model</th><th>Gold</th><th>Answer</th><th>Parsed</th><th>Valid pointer</th><th>Outcome</th></tr></thead><tbody id="genRows"></tbody></table></div>
+<div class="pager"><span id="genCount" aria-live="polite"></span><div><button id="genPrev">Previous</button> <button id="genNext">Next</button></div></div>
+</div>
+</section>
+<section id="judges" class="section">
+<div class="section-heading"><div><div class="section-index">03 / Repeated judgement</div><h2>Judge reliability and preference</h2></div><p>2 judges × 2 positions × 2 seeds × 24 items</p></div>
+<div class="grid">$judges</div>
+<div class="panel">
+<h3>Explore repeated decisions</h3><p class="note">A/B are presentation positions, not fixed candidates. Selected identity maps the letter back to the generator. T = tie; U = unjudgeable.</p>
+<div class="filters"><label>Judge<select id="pairModel"><option value="">Both judges</option><option value="qwen">Qwen</option><option value="smol">SmolLM2</option></select></label><label>Choice<select id="pairChoice"><option value="">All choices</option><option>A</option><option>B</option><option>T</option><option>U</option><option value="invalid">Invalid</option></select></label><label>Candidate order<select id="pairOrder"><option value="">Both orders</option><option value="qwen_smol">Qwen → SmolLM2</option><option value="smol_qwen">SmolLM2 → Qwen</option></select></label><label>PMID search<input id="pairSearch" placeholder="Filter PMID"></label></div>
+<div class="tablewrap"><table><thead><tr><th>PMID</th><th>Judge</th><th>Candidate A</th><th>Candidate B</th><th>Repeat / seed</th><th>Choice</th><th>Selected identity</th></tr></thead><tbody id="pairRows"></tbody></table></div>
+<div class="pager"><span id="pairCount" aria-live="polite"></span><div><button id="pairPrev">Previous</button> <button id="pairNext">Next</button></div></div>
+</div>
+</section>
+<section id="grounding" class="section">
+<div class="section-heading"><div><div class="section-index">04 / Independent semantic check</div><h2>Scientific evidence verification</h2></div><p>NLI benchmark and generated-claim flags are separate</p></div>
+<div class="grid">$grounding</div>
+<div class="panel">
+<h3>Explore NLI decisions</h3><p class="note">SciFact has gold relations; generated claims lack new expert labels. S = support, C = contradiction, U = insufficient evidence.</p>
+<div class="filters"><label>Source<select id="nliSource"><option value="">Both sources</option><option value="scifact">SciFact benchmark</option><option value="generated">Generated claims</option></select></label><label>Predicted relation<select id="nliPrediction"><option value="">All predictions</option><option>S</option><option>C</option><option>U</option></select></label><label>Evidence truncation<select id="nliTruncation"><option value="">All lengths</option><option value="yes">Truncated</option><option value="no">Not truncated</option></select></label><label>ID search<input id="nliSearch" placeholder="PMID or claim ID"></label></div>
+<div class="tablewrap"><table><thead><tr><th>Source / ID</th><th>Gold relation</th><th>Predicted relation</th><th>Agreement</th><th>Tokens retained</th><th>Truncated</th></tr></thead><tbody id="nliRows"></tbody></table></div>
+<div class="pager"><span id="nliCount" aria-live="polite"></span><div><button id="nliPrev">Previous</button> <button id="nliNext">Next</button></div></div>
+</div>
+</section>
+<section id="reproducibility" class="section">
+<div class="section-heading"><div><div class="section-index">05 / Auditability</div><h2>Reproducibility and limitations</h2></div></div>
+$provenance
+</section>
+</main>
+<footer><div class="wrap"><p><b>SciAgentEval</b> · Project owner and maintainer: Minnkyung Kim · AI-assisted implementation and reference experiments.</p><p><a href="https://github.com/minnkyungkim/SciAgentEval/blob/main/NOTICE.md">Attribution &amp; rights</a> · <a href="https://github.com/minnkyungkim/SciAgentEval/blob/main/CITATION.cff">Citation</a> · No affiliation with Risorius or NOE. External reference links require internet; dashboard data and logic are local.</p></div></footer>
+<script type="application/json" id="payload">$payload</script>
+<script>$script</script>
+</body></html>
