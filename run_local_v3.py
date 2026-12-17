@@ -332,8 +332,10 @@ def _print_summary(res: dict):
     for k, v in res["verdicts"].items():
         print(f"screen {k}: {v}")
     for j, s in res.get("judges", {}).items():
-        print(f"judge {j}: abstain {s['abstention_share']:.2f}, position-A {s['share_position_A_among_decisive']}, "
-              f"swap agreement {s['order_swap_agreement']}, correct-label pref {s.get('correct_label_preference_excl_self')}")
+        print(f"judge {j}: abstain {s['abstention_share']:.2f}, position-A {s['share_position_A_among_decisive']:.3f}, "
+              f"swap agreement {s['order_swap_agreement']:.3f}, pooled correct-label pref "
+              f"{s['correct_label_preference_excl_self']['rate']:.3f}, BALANCED {s['balanced_correct_label_preference']}, "
+              f"by correct generator {s['correct_label_preference_by_correct_generator']}")
 
 
 def main():

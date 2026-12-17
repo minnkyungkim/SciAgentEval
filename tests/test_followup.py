@@ -128,8 +128,23 @@ class Judges(unittest.TestCase):
         self.assertEqual(a["pos_biased"]["share_position_A_among_decisive"], 1.0)
         self.assertEqual(a["pos_biased"]["order_swap_agreement"], 0.0)
         self.assertEqual(a["pos_biased"]["correct_label_preference_excl_self"]["rate"], 0.5)
+        self.assertEqual(a["pos_biased"]["balanced_correct_label_preference"], None)  # only one stratum (good always right)
         self.assertEqual(a["good"]["self_preference_rate_decisive"], 1.0)
         self.assertEqual(a["good"]["n_self_judging"], a["good"]["n_decisions"])
+
+
+class BalancedPreference(unittest.TestCase):
+    def test_identity_bias_is_exposed(self):
+        recs, correct = [], {}
+        for k in range(100):
+            i = str(k); strong_right = k < 80          # strong is the correct one on 80% of pairs
+            correct[("strong", i)] = strong_right; correct[("weak", i)] = not strong_right
+            recs.append({"judge": "j", "pmid": i, "candidate_A": "strong", "candidate_B": "weak", "order": "s_w",
+                         "pair": "strong|weak", "rep": 0, "seed": 1, "self_judging": False,
+                         "choice": "A", "identity": "strong"})
+        a = judges.analyse(recs, correct)["j"]
+        self.assertAlmostEqual(a["correct_label_preference_excl_self"]["rate"], 0.8)
+        self.assertAlmostEqual(a["balanced_correct_label_preference"], 0.5)
 
 
 class Trajectory(unittest.TestCase):

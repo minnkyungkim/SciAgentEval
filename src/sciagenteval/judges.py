@@ -194,13 +194,24 @@ def analyse(records: Iterable[dict], correct: dict | None = None) -> dict:
         }
         if correct is not None:
             hits = []
+            by_correct_gen = defaultdict(list)  # which generator was the correct one
             for r in primary:
                 ga, gb = r["candidate_A"], r["candidate_B"]
                 ca, cb = correct.get((ga, r["pmid"])), correct.get((gb, r["pmid"]))
                 if ca is None or cb is None or ca == cb:
                     continue
-                hits.append(r["identity"] == (ga if ca else gb))
+                right = ga if ca else gb
+                hits.append(r["identity"] == right)
+                by_correct_gen[right].append(r["identity"] == right)
             entry["correct_label_preference_excl_self"] = {"n": len(hits), "rate": float(np.mean(hits)) if hits else None}
+            # The pooled rate is confounded by base rates: a judge that always prefers the stronger
+            # generator scores high because that generator is usually the correct one. Report the rate
+            # separately for each "which generator is right" stratum and their unweighted mean
+            # (chance = 0.5 for a judge that ignores correctness).
+            strata = {g: {"n": len(v), "rate": float(np.mean(v))} for g, v in sorted(by_correct_gen.items())}
+            entry["correct_label_preference_by_correct_generator"] = strata
+            entry["balanced_correct_label_preference"] = (
+                float(np.mean([s["rate"] for s in strata.values()])) if len(strata) >= 2 else None)
         # self-preference: rate of choosing itself when it is a candidate, among decisive outputs
         own = [r for r in rs if r["self_judging"] and r["identity"] in (r["candidate_A"], r["candidate_B"])]
         if own:

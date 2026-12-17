@@ -35,6 +35,14 @@ v3 reanalyses the published artifacts (no new inference) and adds tooling for th
 
 ![v3 follow-up overview](results/figures/followup_v3.png)
 
+### v3 local study (500 items, laptop, Ollama)
+
+Two 3B generators (Llama-3.2, Qwen2.5) and two judges from other families (Gemma-2-9B, Mistral-7B) ran on all 500 test items. Details: [docs/LOCAL_V3_RESULTS.md](docs/LOCAL_V3_RESULTS.md).
+
+- Neither generator beats the majority or TF-IDF baselines (Llama 54.2%, Qwen 27.8%). Qwen answered "maybe" on 76% of items and "no" once, so the v2 maybe-collapse recurs at 3B.
+- With citations forced to real sections, Llama cites a RESULTS section 86% of the time and Qwen 30%, against a 31% base rate.
+- Both judges look 79% "correct" on pooled answer labels. Stratified by which model is right, they are at chance (balanced 53–54%, CI includes 50%): they mostly prefer the stronger, results-citing model, not the gold label.
+
 ## Evidence and evaluation results
 
 ![Actual CPU pilot: matched QA accuracy, judge consistency, SciFact confusion matrix, and generated-claim NLI flags](results/figures/v2_overview.png)
@@ -148,7 +156,7 @@ The baseline runner downloads the original PubMedQA dataset if it is absent, and
 | `docs/` | Detailed methods, Pages entrypoint and publication setup |
 | `run_followup.py`, `results/followup/` | v3 reanalysis: degeneracy screen, citation baselines, power, PPI simulation, evaluator-aware gate, selective verification |
 | `run_judges.py` | Independent, cross-assigned pairwise judges (API or local GGUF) for the next inference round |
-| `run_local_v3.py`, `scripts/run_local_v3.sh` | v3 laptop study with Ollama: 500 items, two 3B generators, two 7–9B judges from other families ([guide](docs/LOCAL_V3.md)) |
+| `run_local_v3.py`, `scripts/run_local_v3.sh`, `results/local_v3/` | v3 laptop study with Ollama: 500 items, two 3B generators, two 7–9B judges from other families ([guide](docs/LOCAL_V3.md), [results](docs/LOCAL_V3_RESULTS.md)) |
 | `src/sciagenteval/{diagnostics,citation,judges,power,ppi,judge_gate,selective,trajectory}.py` | v3 modules (tests: `tests/test_followup.py`) |
 
 ## Limitations and next research steps

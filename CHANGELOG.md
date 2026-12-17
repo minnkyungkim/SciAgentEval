@@ -12,6 +12,8 @@
 - Trajectory schema and step-level metrics for multi-step agents (`trajectory`), with design document.
 - `run_followup.py`, `results/followup/`, `results/figures/followup_v3.png`, `docs/FOLLOWUP_V3.md`, 17 unit tests.
 
+- Laptop study results (`results/local_v3/`, `docs/LOCAL_V3_RESULTS.md`) and stratified/balanced correct-label preference in `judges.analyse`.
+
 ### Clarified
 - README notes that v2's Qwen accuracy and SmolLM2 citation validity reflect constant policies.
 
