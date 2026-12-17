@@ -1,6 +1,17 @@
 # Changelog
 
-## 2.0.0 — 2026-12-17 (planned public release)
+## 2.0.1 — 2026-12-17
+
+### Changed
+
+- Generalized project documentation and attribution.
+- Removed company-specific references.
+- Refined AI-assistance disclosures.
+- Updated the live dashboard and CI documentation.
+- Updated citation and package version metadata.
+- Preserved evaluation protocols and experimental results.
+
+## 2.0.0 — 2026-12-17
 
 ### Added
 - Frozen balanced PubMedQA and SciFact pilot protocols, 48 actual local LLM outputs, 192 repeated judge decisions, and 48 independent NLI predictions.
