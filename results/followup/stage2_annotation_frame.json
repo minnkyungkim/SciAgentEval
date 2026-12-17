@@ -1,0 +1,6 @@
+{
+  "path": "results/followup/annotation_frame_pilot.csv",
+  "n_rows": 48,
+  "claim_text": "left blank in the public file; fill locally from the private generation records",
+  "protocol": "docs/ANNOTATION_PROTOCOL.md"
+}

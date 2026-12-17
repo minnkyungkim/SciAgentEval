@@ -1,0 +1,98 @@
+{
+  "method": "Connor (1987) McNemar sample size, two-sided alpha 0.05, power 0.80; exact-test simulation check",
+  "paired_comparison": [
+    {
+      "source_discordance": "v1_vs_v2_baselines_500",
+      "discordance": 0.224,
+      "delta": 0.02,
+      "n_required_80pct": 4394,
+      "simulated_power_exact_mcnemar": 0.7853333333333333
+    },
+    {
+      "source_discordance": "v1_vs_v2_baselines_500",
+      "discordance": 0.224,
+      "delta": 0.03,
+      "n_required_80pct": 1952,
+      "simulated_power_exact_mcnemar": 0.7786666666666666
+    },
+    {
+      "source_discordance": "v1_vs_v2_baselines_500",
+      "discordance": 0.224,
+      "delta": 0.05,
+      "n_required_80pct": 701,
+      "simulated_power_exact_mcnemar": 0.774
+    },
+    {
+      "source_discordance": "v1_vs_v2_baselines_500",
+      "discordance": 0.224,
+      "delta": 0.1,
+      "n_required_80pct": 174,
+      "simulated_power_exact_mcnemar": 0.7543333333333333
+    },
+    {
+      "source_discordance": "qwen_vs_smol_pilot_24",
+      "discordance": 0.5,
+      "delta": 0.02,
+      "n_required_80pct": 9809,
+      "simulated_power_exact_mcnemar": 0.7933333333333333
+    },
+    {
+      "source_discordance": "qwen_vs_smol_pilot_24",
+      "discordance": 0.5,
+      "delta": 0.03,
+      "n_required_80pct": 4359,
+      "simulated_power_exact_mcnemar": 0.7956666666666666
+    },
+    {
+      "source_discordance": "qwen_vs_smol_pilot_24",
+      "discordance": 0.5,
+      "delta": 0.05,
+      "n_required_80pct": 1568,
+      "simulated_power_exact_mcnemar": 0.793
+    },
+    {
+      "source_discordance": "qwen_vs_smol_pilot_24",
+      "discordance": 0.5,
+      "delta": 0.1,
+      "n_required_80pct": 391,
+      "simulated_power_exact_mcnemar": 0.779
+    }
+  ],
+  "minimum_detectable_delta": {
+    "n24_disc_pilot": 0.3848103837118862,
+    "n500_disc_baselines": 0.05915867422885547
+  },
+  "proportion_precision_wilson": [
+    {
+      "p": 0.5,
+      "half_width": 0.1,
+      "n_required": 93
+    },
+    {
+      "p": 0.5,
+      "half_width": 0.05,
+      "n_required": 381
+    },
+    {
+      "p": 0.5,
+      "half_width": 0.03,
+      "n_required": 1064
+    },
+    {
+      "p": 0.8,
+      "half_width": 0.1,
+      "n_required": 60
+    },
+    {
+      "p": 0.8,
+      "half_width": 0.05,
+      "n_required": 245
+    },
+    {
+      "p": 0.8,
+      "half_width": 0.03,
+      "n_required": 681
+    }
+  ],
+  "note": "Discordance rates are borrowed from earlier runs; a new model pair may differ. Fix n before scoring."
+}
