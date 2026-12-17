@@ -4,9 +4,9 @@
 
 SciAgentEval investigates whether automated evaluation is reliable enough to support model decisions. It separates **answer accuracy**, **evaluator reliability**, and **semantic evidence validity**, and makes uncertainty and failure modes visible rather than treating a single score as proof of trustworthiness.
 
-**Minnkyung Kim** · Project owner and maintainer · Independent research portfolio · Version 2.0.0 · December 2026
+**Minnkyung Kim** · Independent research project · v2.0.1 · December 2026
 
-[Open the evaluation dashboard (after GitHub Pages activation)](https://minnkyungkim.github.io/SciAgentEval/) · [Reproduce results](#reproduce) · [Experiment protocols](docs/LLM_EXTENSION.md) · [Release notes](CHANGELOG.md)
+[Open the evaluation dashboard](https://minnkyungkim.github.io/SciAgentEval/) · [Reproduce results](#reproduce) · [Experiment protocols](docs/LLM_EXTENSION.md) · [Release notes](CHANGELOG.md)
 
 The dashboard also works offline: download [SciAgentEval_Dashboard.html](SciAgentEval_Dashboard.html) using GitHub's download control and open it in a local browser. The GitHub file viewer itself displays HTML source, not the running dashboard.
 
@@ -115,7 +115,7 @@ The baseline runner downloads the original PubMedQA dataset if it is absent, and
 
 **Interactive dashboard:** open the standalone HTML or the deployed GitHub Pages site. Dashboard rendering uses only published derived artifacts; no model inference, network fetches, or API keys are needed. `python build_dashboard.py` regenerates both standalone HTML and the identical `docs/index.html` Pages entrypoint. [Dashboard and release setup](docs/GITHUB_SETUP.md).
 
-**Local release verification:** 21 Python tests, simulated DOM tests, and real Chromium checks of both dashboard entrypoints at desktop and mobile sizes passed. [Verification record](results/portfolio_verification.json). GitHub Actions and GitHub Pages still require activation/verification in the public repository.
+**Local release verification:** 21 Python tests, simulated DOM tests, and real Chromium checks of both dashboard entrypoints at desktop and mobile sizes passed. [Verification record](results/portfolio_verification.json). The public [GitHub Actions CI](https://github.com/minnkyungkim/SciAgentEval/actions/workflows/ci.yml) and [GitHub Pages dashboard](https://minnkyungkim.github.io/SciAgentEval/) are active and have passed verification.
 
 ## Repository map
 
@@ -139,7 +139,7 @@ Next: larger model families, power-informed holdouts, human claim and pair-quali
 
 ## Attribution, citation and data sources
 
-**Minnkyung Kim** is the project owner and maintainer. AI assistance was used for implementation, experimental execution, and documentation. This is an independent research project focused on the statistical evaluation, reliability, and reproducibility of scientific AI systems.
+Maintained by **Minnkyung Kim**. AI assistance was used for implementation, experimental execution, and documentation. This is an independent research project focused on the statistical evaluation, reliability, and reproducibility of scientific AI systems.
 
 Please cite [CITATION.cff](CITATION.cff). See [NOTICE.md](NOTICE.md) for copyright, attribution scope and upstream rights. Public access is for review and reproduction; no general open-source license is granted for original repository content. Private reports, raw abstracts, full judge input packets, raw generated claims, model weights and credentials are excluded.
 
