@@ -4,11 +4,7 @@
 - **Project owner and maintainer:** Minnkyung Kim
 - **Development year:** 2026
 
-This is an independent research portfolio project. The implementation,
-reference experiments, recorded interactive judge pilot, v2 local CPU inference, and documentation were
-developed with ChatGPT assistance. The project attribution identifies its
-owner and maintainer; it does not assert that Minnkyung Kim personally wrote
-each line of code or independently performed every recorded experiment.
+This is an independent research portfolio project. AI assistance was used for implementation, reference experiments (including the interactive judge pilot and v2 CPU inference), and documentation.
 
 ## Rights and use
 
@@ -30,7 +26,7 @@ dataset of SciAgentEval. The upstream repository license is preserved at
 publisher rights. SciAgentEval does not claim ownership of their original
 content, or of third-party dependencies. Those materials retain their own
 applicable licenses and terms. The raw dataset and full judge input packets
-are not distributed. No affiliation with Risorius or NOE is claimed.
+are not distributed. No affiliation with or endorsement by any third-party organization is claimed.
 
 The employer-facing technical reports (including their reconstruction sources)
 are private materials and are intentionally excluded from this public repository.

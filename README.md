@@ -139,7 +139,7 @@ Next: larger model families, power-informed holdouts, human claim and pair-quali
 
 ## Attribution, citation and data sources
 
-**Minnkyung Kim** is the project owner and maintainer. Implementation, reference experiments and documentation were developed with ChatGPT assistance; this is not a representation that Minnkyung personally authored every line or independently ran every experiment. Independent portfolio, not affiliated with Risorius or NOE.
+**Minnkyung Kim** is the project owner and maintainer. AI assistance was used for implementation, experimental execution, and documentation. This is an independent research project focused on the statistical evaluation, reliability, and reproducibility of scientific AI systems.
 
 Please cite [CITATION.cff](CITATION.cff). See [NOTICE.md](NOTICE.md) for copyright, attribution scope and upstream rights. Public access is for review and reproduction; no general open-source license is granted for original repository content. Private reports, raw abstracts, full judge input packets, raw generated claims, model weights and credentials are excluded.
 
