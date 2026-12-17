@@ -74,3 +74,5 @@ jobs:
           python -m unittest discover -s tests -p "test_llm_extension.py" -v
       - name: v3 follow-up reanalysis
         run: python run_followup.py
+      - name: Local Ollama pipeline (mock server)
+        run: python -m unittest discover -s tests -p "test_local_v3.py" -v

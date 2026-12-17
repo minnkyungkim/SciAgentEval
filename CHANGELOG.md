@@ -8,6 +8,7 @@
 - Independent, cross-assigned pairwise judge runner with OpenAI-compatible, llama.cpp and mock backends (`judges`, `run_judges.py`); not yet run with real judges.
 - Power and sample-size planning (`power`), prediction-powered inference with simulation study (`ppi`), human annotation protocol and pilot sample frame.
 - Evaluator-aware three-valued release gate (`judge_gate`) and risk-controlled selective verification with Learn-then-Test (`selective`), evaluated on the real 500 predictions.
+- Laptop study pipeline with Ollama (`run_local_v3.py`, `scripts/run_local_v3.sh`, `docs/LOCAL_V3.md`): 500 test items, Qwen2.5-3B and Llama-3.2-3B generators, Mistral-7B and Gemma-2-9B judges; tested with a mock server.
 - Trajectory schema and step-level metrics for multi-step agents (`trajectory`), with design document.
 - `run_followup.py`, `results/followup/`, `results/figures/followup_v3.png`, `docs/FOLLOWUP_V3.md`, 17 unit tests.
 

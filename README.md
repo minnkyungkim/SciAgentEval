@@ -148,6 +148,7 @@ The baseline runner downloads the original PubMedQA dataset if it is absent, and
 | `docs/` | Detailed methods, Pages entrypoint and publication setup |
 | `run_followup.py`, `results/followup/` | v3 reanalysis: degeneracy screen, citation baselines, power, PPI simulation, evaluator-aware gate, selective verification |
 | `run_judges.py` | Independent, cross-assigned pairwise judges (API or local GGUF) for the next inference round |
+| `run_local_v3.py`, `scripts/run_local_v3.sh` | v3 laptop study with Ollama: 500 items, two 3B generators, two 7–9B judges from other families ([guide](docs/LOCAL_V3.md)) |
 | `src/sciagenteval/{diagnostics,citation,judges,power,ppi,judge_gate,selective,trajectory}.py` | v3 modules (tests: `tests/test_followup.py`) |
 
 ## Limitations and next research steps

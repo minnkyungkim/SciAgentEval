@@ -38,6 +38,7 @@ __pycache__/
 
 # Never commit local model artifacts / private deliverables
 *.private.*
+/results/local_v3_smoke/
 *.onnx
 *.safetensors
 *.pdf
