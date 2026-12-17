@@ -1,0 +1,709 @@
+{
+  "system": "evidence_aware_v2",
+  "n": 500,
+  "grid": "41 points on [0,1], fixed in advance",
+  "baseline": {
+    "model_accuracy_no_verification": 0.562,
+    "disagreement_rate_v1_v2": 0.244,
+    "error_rate_when_disagree": 0.5,
+    "error_rate_when_agree": 0.41798941798941797,
+    "auroc_error_detection": {
+      "confidence": 0.5505126830140237,
+      "confidence_plus_disagreement": 0.5528689123970165,
+      "positive_control_synthetic_score": 0.8854060026974764
+    }
+  },
+  "results": [
+    {
+      "trigger": "confidence",
+      "alpha": 0.25,
+      "delta": 0.1,
+      "verifier_accuracy": 0.95,
+      "reps": 500,
+      "calibration_n": 250,
+      "evaluation_n": 250,
+      "ltt": {
+        "violation_rate": 0.0,
+        "mean_coverage": 0.0,
+        "mean_accepted_risk": null,
+        "mean_end_to_end_accuracy": 0.9499999999999997,
+        "share_no_certified_threshold": 1.0
+      },
+      "empirical": {
+        "violation_rate": 0.562,
+        "mean_coverage": 0.063056,
+        "mean_accepted_risk": 0.3078111001236768,
+        "mean_end_to_end_accuracy": 0.9322407999999998,
+        "share_no_certified_threshold": 0.13
+      }
+    },
+    {
+      "trigger": "confidence",
+      "alpha": 0.25,
+      "delta": 0.1,
+      "verifier_accuracy": 0.8,
+      "reps": 500,
+      "calibration_n": 250,
+      "evaluation_n": 250,
+      "ltt": {
+        "violation_rate": 0.0,
+        "mean_coverage": 0.0,
+        "mean_accepted_risk": null,
+        "mean_end_to_end_accuracy": 0.8,
+        "share_no_certified_threshold": 1.0
+      },
+      "empirical": {
+        "violation_rate": 0.562,
+        "mean_coverage": 0.063056,
+        "mean_accepted_risk": 0.3078111001236768,
+        "mean_end_to_end_accuracy": 0.7916992,
+        "share_no_certified_threshold": 0.13
+      }
+    },
+    {
+      "trigger": "confidence",
+      "alpha": 0.3,
+      "delta": 0.1,
+      "verifier_accuracy": 0.95,
+      "reps": 500,
+      "calibration_n": 250,
+      "evaluation_n": 250,
+      "ltt": {
+        "violation_rate": 0.0,
+        "mean_coverage": 0.0,
+        "mean_accepted_risk": null,
+        "mean_end_to_end_accuracy": 0.9499999999999997,
+        "share_no_certified_threshold": 1.0
+      },
+      "empirical": {
+        "violation_rate": 0.522,
+        "mean_coverage": 0.09673600000000002,
+        "mean_accepted_risk": 0.32086710406021146,
+        "mean_end_to_end_accuracy": 0.9196048000000001,
+        "share_no_certified_threshold": 0.048
+      }
+    },
+    {
+      "trigger": "confidence",
+      "alpha": 0.3,
+      "delta": 0.1,
+      "verifier_accuracy": 0.8,
+      "reps": 500,
+      "calibration_n": 250,
+      "evaluation_n": 250,
+      "ltt": {
+        "violation_rate": 0.0,
+        "mean_coverage": 0.0,
+        "mean_accepted_risk": null,
+        "mean_end_to_end_accuracy": 0.8,
+        "share_no_certified_threshold": 1.0
+      },
+      "empirical": {
+        "violation_rate": 0.522,
+        "mean_coverage": 0.09673600000000002,
+        "mean_accepted_risk": 0.32086710406021146,
+        "mean_end_to_end_accuracy": 0.7841152,
+        "share_no_certified_threshold": 0.048
+      }
+    },
+    {
+      "trigger": "confidence",
+      "alpha": 0.35,
+      "delta": 0.1,
+      "verifier_accuracy": 0.95,
+      "reps": 500,
+      "calibration_n": 250,
+      "evaluation_n": 250,
+      "ltt": {
+        "violation_rate": 0.0,
+        "mean_coverage": 0.0,
+        "mean_accepted_risk": null,
+        "mean_end_to_end_accuracy": 0.9499999999999997,
+        "share_no_certified_threshold": 1.0
+      },
+      "empirical": {
+        "violation_rate": 0.676,
+        "mean_coverage": 0.22748800000000002,
+        "mean_accepted_risk": 0.36519062411658043,
+        "mean_end_to_end_accuracy": 0.8682063999999999,
+        "share_no_certified_threshold": 0.018
+      }
+    },
+    {
+      "trigger": "confidence",
+      "alpha": 0.35,
+      "delta": 0.1,
+      "verifier_accuracy": 0.8,
+      "reps": 500,
+      "calibration_n": 250,
+      "evaluation_n": 250,
+      "ltt": {
+        "violation_rate": 0.0,
+        "mean_coverage": 0.0,
+        "mean_accepted_risk": null,
+        "mean_end_to_end_accuracy": 0.8,
+        "share_no_certified_threshold": 1.0
+      },
+      "empirical": {
+        "violation_rate": 0.676,
+        "mean_coverage": 0.22748800000000002,
+        "mean_accepted_risk": 0.36519062411658043,
+        "mean_end_to_end_accuracy": 0.7523296,
+        "share_no_certified_threshold": 0.018
+      }
+    },
+    {
+      "trigger": "confidence",
+      "alpha": 0.4,
+      "delta": 0.1,
+      "verifier_accuracy": 0.95,
+      "reps": 500,
+      "calibration_n": 250,
+      "evaluation_n": 250,
+      "ltt": {
+        "violation_rate": 0.002,
+        "mean_coverage": 0.00014399999999999998,
+        "mean_accepted_risk": 0.5,
+        "mean_end_to_end_accuracy": 0.9499351999999999,
+        "share_no_certified_threshold": 0.998
+      },
+      "empirical": {
+        "violation_rate": 0.56,
+        "mean_coverage": 0.5864960000000001,
+        "mean_accepted_risk": 0.40191167414836504,
+        "mean_end_to_end_accuracy": 0.7303647999999999,
+        "share_no_certified_threshold": 0.0
+      }
+    },
+    {
+      "trigger": "confidence",
+      "alpha": 0.4,
+      "delta": 0.1,
+      "verifier_accuracy": 0.8,
+      "reps": 500,
+      "calibration_n": 250,
+      "evaluation_n": 250,
+      "ltt": {
+        "violation_rate": 0.002,
+        "mean_coverage": 0.00014399999999999998,
+        "mean_accepted_risk": 0.5,
+        "mean_end_to_end_accuracy": 0.7999568000000001,
+        "share_no_certified_threshold": 0.998
+      },
+      "empirical": {
+        "violation_rate": 0.56,
+        "mean_coverage": 0.5864960000000001,
+        "mean_accepted_risk": 0.40191167414836504,
+        "mean_end_to_end_accuracy": 0.6683392000000001,
+        "share_no_certified_threshold": 0.0
+      }
+    },
+    {
+      "trigger": "confidence",
+      "alpha": 0.45,
+      "delta": 0.1,
+      "verifier_accuracy": 0.95,
+      "reps": 500,
+      "calibration_n": 250,
+      "evaluation_n": 250,
+      "ltt": {
+        "violation_rate": 0.02,
+        "mean_coverage": 0.008888,
+        "mean_accepted_risk": 0.4729455690096956,
+        "mean_end_to_end_accuracy": 0.9462363999999998,
+        "share_no_certified_threshold": 0.974
+      },
+      "empirical": {
+        "violation_rate": 0.246,
+        "mean_coverage": 0.961408,
+        "mean_accepted_risk": 0.43370788475002925,
+        "mean_end_to_end_accuracy": 0.5787984,
+        "share_no_certified_threshold": 0.0
+      }
+    },
+    {
+      "trigger": "confidence",
+      "alpha": 0.45,
+      "delta": 0.1,
+      "verifier_accuracy": 0.8,
+      "reps": 500,
+      "calibration_n": 250,
+      "evaluation_n": 250,
+      "ltt": {
+        "violation_rate": 0.02,
+        "mean_coverage": 0.008888,
+        "mean_accepted_risk": 0.4729455690096956,
+        "mean_end_to_end_accuracy": 0.7975696,
+        "share_no_certified_threshold": 0.974
+      },
+      "empirical": {
+        "violation_rate": 0.246,
+        "mean_coverage": 0.961408,
+        "mean_accepted_risk": 0.43370788475002925,
+        "mean_end_to_end_accuracy": 0.5730096000000001,
+        "share_no_certified_threshold": 0.0
+      }
+    },
+    {
+      "trigger": "confidence_plus_disagreement",
+      "alpha": 0.25,
+      "delta": 0.1,
+      "verifier_accuracy": 0.95,
+      "reps": 500,
+      "calibration_n": 250,
+      "evaluation_n": 250,
+      "ltt": {
+        "violation_rate": 0.0,
+        "mean_coverage": 0.0,
+        "mean_accepted_risk": null,
+        "mean_end_to_end_accuracy": 0.9499999999999997,
+        "share_no_certified_threshold": 1.0
+      },
+      "empirical": {
+        "violation_rate": 0.586,
+        "mean_coverage": 0.050016000000000005,
+        "mean_accepted_risk": 0.32012837540515054,
+        "mean_end_to_end_accuracy": 0.9352768,
+        "share_no_certified_threshold": 0.144
+      }
+    },
+    {
+      "trigger": "confidence_plus_disagreement",
+      "alpha": 0.25,
+      "delta": 0.1,
+      "verifier_accuracy": 0.8,
+      "reps": 500,
+      "calibration_n": 250,
+      "evaluation_n": 250,
+      "ltt": {
+        "violation_rate": 0.0,
+        "mean_coverage": 0.0,
+        "mean_accepted_risk": null,
+        "mean_end_to_end_accuracy": 0.8,
+        "share_no_certified_threshold": 1.0
+      },
+      "empirical": {
+        "violation_rate": 0.586,
+        "mean_coverage": 0.050016000000000005,
+        "mean_accepted_risk": 0.32012837540515054,
+        "mean_end_to_end_accuracy": 0.7927791999999999,
+        "share_no_certified_threshold": 0.144
+      }
+    },
+    {
+      "trigger": "confidence_plus_disagreement",
+      "alpha": 0.3,
+      "delta": 0.1,
+      "verifier_accuracy": 0.95,
+      "reps": 500,
+      "calibration_n": 250,
+      "evaluation_n": 250,
+      "ltt": {
+        "violation_rate": 0.0,
+        "mean_coverage": 0.0,
+        "mean_accepted_risk": null,
+        "mean_end_to_end_accuracy": 0.9499999999999997,
+        "share_no_certified_threshold": 1.0
+      },
+      "empirical": {
+        "violation_rate": 0.524,
+        "mean_coverage": 0.08342400000000001,
+        "mean_accepted_risk": 0.3281192031153327,
+        "mean_end_to_end_accuracy": 0.9226112000000001,
+        "share_no_certified_threshold": 0.072
+      }
+    },
+    {
+      "trigger": "confidence_plus_disagreement",
+      "alpha": 0.3,
+      "delta": 0.1,
+      "verifier_accuracy": 0.8,
+      "reps": 500,
+      "calibration_n": 250,
+      "evaluation_n": 250,
+      "ltt": {
+        "violation_rate": 0.0,
+        "mean_coverage": 0.0,
+        "mean_accepted_risk": null,
+        "mean_end_to_end_accuracy": 0.8,
+        "share_no_certified_threshold": 1.0
+      },
+      "empirical": {
+        "violation_rate": 0.524,
+        "mean_coverage": 0.08342400000000001,
+        "mean_accepted_risk": 0.3281192031153327,
+        "mean_end_to_end_accuracy": 0.7851248000000001,
+        "share_no_certified_threshold": 0.072
+      }
+    },
+    {
+      "trigger": "confidence_plus_disagreement",
+      "alpha": 0.35,
+      "delta": 0.1,
+      "verifier_accuracy": 0.95,
+      "reps": 500,
+      "calibration_n": 250,
+      "evaluation_n": 250,
+      "ltt": {
+        "violation_rate": 0.0,
+        "mean_coverage": 0.0,
+        "mean_accepted_risk": null,
+        "mean_end_to_end_accuracy": 0.9499999999999997,
+        "share_no_certified_threshold": 1.0
+      },
+      "empirical": {
+        "violation_rate": 0.662,
+        "mean_coverage": 0.21721600000000002,
+        "mean_accepted_risk": 0.3610486606737921,
+        "mean_end_to_end_accuracy": 0.8718528,
+        "share_no_certified_threshold": 0.02
+      }
+    },
+    {
+      "trigger": "confidence_plus_disagreement",
+      "alpha": 0.35,
+      "delta": 0.1,
+      "verifier_accuracy": 0.8,
+      "reps": 500,
+      "calibration_n": 250,
+      "evaluation_n": 250,
+      "ltt": {
+        "violation_rate": 0.0,
+        "mean_coverage": 0.0,
+        "mean_accepted_risk": null,
+        "mean_end_to_end_accuracy": 0.8,
+        "share_no_certified_threshold": 1.0
+      },
+      "empirical": {
+        "violation_rate": 0.662,
+        "mean_coverage": 0.21721600000000002,
+        "mean_accepted_risk": 0.3610486606737921,
+        "mean_end_to_end_accuracy": 0.7544352,
+        "share_no_certified_threshold": 0.02
+      }
+    },
+    {
+      "trigger": "confidence_plus_disagreement",
+      "alpha": 0.4,
+      "delta": 0.1,
+      "verifier_accuracy": 0.95,
+      "reps": 500,
+      "calibration_n": 250,
+      "evaluation_n": 250,
+      "ltt": {
+        "violation_rate": 0.0,
+        "mean_coverage": 0.0,
+        "mean_accepted_risk": null,
+        "mean_end_to_end_accuracy": 0.9499999999999997,
+        "share_no_certified_threshold": 1.0
+      },
+      "empirical": {
+        "violation_rate": 0.64,
+        "mean_coverage": 0.6015600000000001,
+        "mean_accepted_risk": 0.39970851413606473,
+        "mean_end_to_end_accuracy": 0.7240619999999999,
+        "share_no_certified_threshold": 0.004
+      }
+    },
+    {
+      "trigger": "confidence_plus_disagreement",
+      "alpha": 0.4,
+      "delta": 0.1,
+      "verifier_accuracy": 0.8,
+      "reps": 500,
+      "calibration_n": 250,
+      "evaluation_n": 250,
+      "ltt": {
+        "violation_rate": 0.0,
+        "mean_coverage": 0.0,
+        "mean_accepted_risk": null,
+        "mean_end_to_end_accuracy": 0.8,
+        "share_no_certified_threshold": 1.0
+      },
+      "empirical": {
+        "violation_rate": 0.64,
+        "mean_coverage": 0.6015600000000001,
+        "mean_accepted_risk": 0.39970851413606473,
+        "mean_end_to_end_accuracy": 0.664296,
+        "share_no_certified_threshold": 0.004
+      }
+    },
+    {
+      "trigger": "confidence_plus_disagreement",
+      "alpha": 0.45,
+      "delta": 0.1,
+      "verifier_accuracy": 0.95,
+      "reps": 500,
+      "calibration_n": 250,
+      "evaluation_n": 250,
+      "ltt": {
+        "violation_rate": 0.012,
+        "mean_coverage": 0.004864,
+        "mean_accepted_risk": 0.4778708928253064,
+        "mean_end_to_end_accuracy": 0.9479152,
+        "share_no_certified_threshold": 0.988
+      },
+      "empirical": {
+        "violation_rate": 0.276,
+        "mean_coverage": 0.9694479999999999,
+        "mean_accepted_risk": 0.4339060031549418,
+        "mean_end_to_end_accuracy": 0.5754084,
+        "share_no_certified_threshold": 0.0
+      }
+    },
+    {
+      "trigger": "confidence_plus_disagreement",
+      "alpha": 0.45,
+      "delta": 0.1,
+      "verifier_accuracy": 0.8,
+      "reps": 500,
+      "calibration_n": 250,
+      "evaluation_n": 250,
+      "ltt": {
+        "violation_rate": 0.012,
+        "mean_coverage": 0.004864,
+        "mean_accepted_risk": 0.4778708928253064,
+        "mean_end_to_end_accuracy": 0.7986448,
+        "share_no_certified_threshold": 0.988
+      },
+      "empirical": {
+        "violation_rate": 0.276,
+        "mean_coverage": 0.9694479999999999,
+        "mean_accepted_risk": 0.4339060031549418,
+        "mean_end_to_end_accuracy": 0.5708256000000002,
+        "share_no_certified_threshold": 0.0
+      }
+    },
+    {
+      "trigger": "positive_control_synthetic_score",
+      "alpha": 0.25,
+      "delta": 0.1,
+      "verifier_accuracy": 0.95,
+      "reps": 500,
+      "calibration_n": 250,
+      "evaluation_n": 250,
+      "ltt": {
+        "violation_rate": 0.01,
+        "mean_coverage": 0.488856,
+        "mean_accepted_risk": 0.1359755461816714,
+        "mean_end_to_end_accuracy": 0.9061387999999999,
+        "share_no_certified_threshold": 0.0
+      },
+      "empirical": {
+        "violation_rate": 0.49,
+        "mean_coverage": 0.6778240000000001,
+        "mean_accepted_risk": 0.2485496453214382,
+        "mean_end_to_end_accuracy": 0.8135711999999999,
+        "share_no_certified_threshold": 0.0
+      }
+    },
+    {
+      "trigger": "positive_control_synthetic_score",
+      "alpha": 0.25,
+      "delta": 0.1,
+      "verifier_accuracy": 0.8,
+      "reps": 500,
+      "calibration_n": 250,
+      "evaluation_n": 250,
+      "ltt": {
+        "violation_rate": 0.01,
+        "mean_coverage": 0.488856,
+        "mean_accepted_risk": 0.1359755461816714,
+        "mean_end_to_end_accuracy": 0.8294672000000001,
+        "share_no_certified_threshold": 0.0
+      },
+      "empirical": {
+        "violation_rate": 0.49,
+        "mean_coverage": 0.6778240000000001,
+        "mean_accepted_risk": 0.2485496453214382,
+        "mean_end_to_end_accuracy": 0.7652448000000001,
+        "share_no_certified_threshold": 0.0
+      }
+    },
+    {
+      "trigger": "positive_control_synthetic_score",
+      "alpha": 0.3,
+      "delta": 0.1,
+      "verifier_accuracy": 0.95,
+      "reps": 500,
+      "calibration_n": 250,
+      "evaluation_n": 250,
+      "ltt": {
+        "violation_rate": 0.01,
+        "mean_coverage": 0.56436,
+        "mean_accepted_risk": 0.18305243676747496,
+        "mean_end_to_end_accuracy": 0.872714,
+        "share_no_certified_threshold": 0.0
+      },
+      "empirical": {
+        "violation_rate": 0.488,
+        "mean_coverage": 0.7650159999999999,
+        "mean_accepted_risk": 0.29821304583488883,
+        "mean_end_to_end_accuracy": 0.7583868,
+        "share_no_certified_threshold": 0.0
+      }
+    },
+    {
+      "trigger": "positive_control_synthetic_score",
+      "alpha": 0.3,
+      "delta": 0.1,
+      "verifier_accuracy": 0.8,
+      "reps": 500,
+      "calibration_n": 250,
+      "evaluation_n": 250,
+      "ltt": {
+        "violation_rate": 0.01,
+        "mean_coverage": 0.56436,
+        "mean_accepted_risk": 0.18305243676747496,
+        "mean_end_to_end_accuracy": 0.807368,
+        "share_no_certified_threshold": 0.0
+      },
+      "empirical": {
+        "violation_rate": 0.488,
+        "mean_coverage": 0.7650159999999999,
+        "mean_accepted_risk": 0.29821304583488883,
+        "mean_end_to_end_accuracy": 0.7231392000000001,
+        "share_no_certified_threshold": 0.0
+      }
+    },
+    {
+      "trigger": "positive_control_synthetic_score",
+      "alpha": 0.35,
+      "delta": 0.1,
+      "verifier_accuracy": 0.95,
+      "reps": 500,
+      "calibration_n": 250,
+      "evaluation_n": 250,
+      "ltt": {
+        "violation_rate": 0.004,
+        "mean_coverage": 0.657072,
+        "mean_accepted_risk": 0.23716503840027792,
+        "mean_end_to_end_accuracy": 0.8246296,
+        "share_no_certified_threshold": 0.0
+      },
+      "empirical": {
+        "violation_rate": 0.448,
+        "mean_coverage": 0.842968,
+        "mean_accepted_risk": 0.34682556016054433,
+        "mean_end_to_end_accuracy": 0.6983484000000001,
+        "share_no_certified_threshold": 0.0
+      }
+    },
+    {
+      "trigger": "positive_control_synthetic_score",
+      "alpha": 0.35,
+      "delta": 0.1,
+      "verifier_accuracy": 0.8,
+      "reps": 500,
+      "calibration_n": 250,
+      "evaluation_n": 250,
+      "ltt": {
+        "violation_rate": 0.004,
+        "mean_coverage": 0.657072,
+        "mean_accepted_risk": 0.23716503840027792,
+        "mean_end_to_end_accuracy": 0.7731903999999999,
+        "share_no_certified_threshold": 0.0
+      },
+      "empirical": {
+        "violation_rate": 0.448,
+        "mean_coverage": 0.842968,
+        "mean_accepted_risk": 0.34682556016054433,
+        "mean_end_to_end_accuracy": 0.6747936,
+        "share_no_certified_threshold": 0.0
+      }
+    },
+    {
+      "trigger": "positive_control_synthetic_score",
+      "alpha": 0.4,
+      "delta": 0.1,
+      "verifier_accuracy": 0.95,
+      "reps": 500,
+      "calibration_n": 250,
+      "evaluation_n": 250,
+      "ltt": {
+        "violation_rate": 0.0,
+        "mean_coverage": 0.746864,
+        "mean_accepted_risk": 0.2881977659063138,
+        "mean_end_to_end_accuracy": 0.7698871999999999,
+        "share_no_certified_threshold": 0.0
+      },
+      "empirical": {
+        "violation_rate": 0.462,
+        "mean_coverage": 0.927568,
+        "mean_accepted_risk": 0.39754481605321096,
+        "mean_end_to_end_accuracy": 0.6261304,
+        "share_no_certified_threshold": 0.0
+      }
+    },
+    {
+      "trigger": "positive_control_synthetic_score",
+      "alpha": 0.4,
+      "delta": 0.1,
+      "verifier_accuracy": 0.8,
+      "reps": 500,
+      "calibration_n": 250,
+      "evaluation_n": 250,
+      "ltt": {
+        "violation_rate": 0.0,
+        "mean_coverage": 0.746864,
+        "mean_accepted_risk": 0.2881977659063138,
+        "mean_end_to_end_accuracy": 0.7319167999999999,
+        "share_no_certified_threshold": 0.0
+      },
+      "empirical": {
+        "violation_rate": 0.462,
+        "mean_coverage": 0.927568,
+        "mean_accepted_risk": 0.39754481605321096,
+        "mean_end_to_end_accuracy": 0.6152656000000001,
+        "share_no_certified_threshold": 0.0
+      }
+    },
+    {
+      "trigger": "positive_control_synthetic_score",
+      "alpha": 0.45,
+      "delta": 0.1,
+      "verifier_accuracy": 0.95,
+      "reps": 500,
+      "calibration_n": 250,
+      "evaluation_n": 250,
+      "ltt": {
+        "violation_rate": 0.004,
+        "mean_coverage": 0.8376480000000002,
+        "mean_accepted_risk": 0.34375009882598745,
+        "mean_end_to_end_accuracy": 0.7022184,
+        "share_no_certified_threshold": 0.0
+      },
+      "empirical": {
+        "violation_rate": 0.26,
+        "mean_coverage": 0.989808,
+        "mean_accepted_risk": 0.43320778433848967,
+        "mean_end_to_end_accuracy": 0.5703784000000001,
+        "share_no_certified_threshold": 0.0
+      }
+    },
+    {
+      "trigger": "positive_control_synthetic_score",
+      "alpha": 0.45,
+      "delta": 0.1,
+      "verifier_accuracy": 0.8,
+      "reps": 500,
+      "calibration_n": 250,
+      "evaluation_n": 250,
+      "ltt": {
+        "violation_rate": 0.004,
+        "mean_coverage": 0.8376480000000002,
+        "mean_accepted_risk": 0.34375009882598745,
+        "mean_end_to_end_accuracy": 0.6778656,
+        "share_no_certified_threshold": 0.0
+      },
+      "empirical": {
+        "violation_rate": 0.26,
+        "mean_coverage": 0.989808,
+        "mean_accepted_risk": 0.43320778433848967,
+        "mean_end_to_end_accuracy": 0.5688496,
+        "share_no_certified_threshold": 0.0
+      }
+    }
+  ],
+  "note": "Real gold-scored predictions; verifier accuracy is an assumed parameter. 'ltt' certifies accepted-error <= alpha with probability >= 0.9; 'empirical' has no guarantee. The positive control uses the real error labels with a synthetic informative score."
+}

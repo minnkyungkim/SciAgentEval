@@ -1,0 +1,249 @@
+{
+  "thresholds": {
+    "min_label_entropy": 0.5,
+    "max_mode_share": 0.9,
+    "max_abstention": 0.5,
+    "max_label_tvd": 0.3
+  },
+  "systems": {
+    "generator:qwen:answer": {
+      "n": 24,
+      "counts": {
+        "maybe": 24
+      },
+      "distinct": 1,
+      "support_size": 3,
+      "normalised_entropy": -0.0,
+      "mode": "maybe",
+      "mode_share": 1.0,
+      "abstention_share": 0.0,
+      "label_tvd_vs_gold": 0.6666666666666667,
+      "flags": [
+        "constant_output",
+        "label_distribution_mismatch"
+      ],
+      "verdict": "UNINTERPRETABLE"
+    },
+    "generator:qwen:citation": {
+      "n": 24,
+      "counts": {
+        "0": 24
+      },
+      "distinct": 1,
+      "support_size": null,
+      "normalised_entropy": 0.0,
+      "mode": "0",
+      "mode_share": 1.0,
+      "abstention_share": 1.0,
+      "label_tvd_vs_gold": null,
+      "flags": [
+        "constant_output",
+        "dominant_abstention"
+      ],
+      "verdict": "UNINTERPRETABLE"
+    },
+    "generator:smol:answer": {
+      "n": 24,
+      "counts": {
+        "maybe": 7,
+        "no": 7,
+        "yes": 10
+      },
+      "distinct": 3,
+      "support_size": 3,
+      "normalised_entropy": 0.9862707094162991,
+      "mode": "yes",
+      "mode_share": 0.4166666666666667,
+      "abstention_share": 0.0,
+      "label_tvd_vs_gold": 0.08333333333333331,
+      "flags": [],
+      "verdict": "OK"
+    },
+    "generator:smol:citation": {
+      "n": 24,
+      "counts": {
+        "1": 24
+      },
+      "distinct": 1,
+      "support_size": null,
+      "normalised_entropy": 0.0,
+      "mode": "1",
+      "mode_share": 1.0,
+      "abstention_share": 0.0,
+      "label_tvd_vs_gold": null,
+      "flags": [
+        "constant_output"
+      ],
+      "verdict": "UNINTERPRETABLE"
+    },
+    "pair_judge:qwen": {
+      "n": 96,
+      "counts": {
+        "A": 29,
+        "T": 3,
+        "U": 64
+      },
+      "distinct": 3,
+      "support_size": 4,
+      "normalised_entropy": 0.5339586651477496,
+      "mode": "U",
+      "mode_share": 0.6666666666666666,
+      "abstention_share": 0.6666666666666666,
+      "label_tvd_vs_gold": null,
+      "flags": [
+        "dominant_abstention"
+      ],
+      "verdict": "UNINTERPRETABLE",
+      "position": {
+        "decisive_n": 29,
+        "share_A": 1.0
+      }
+    },
+    "pair_judge:smol": {
+      "n": 96,
+      "counts": {
+        "A": 42,
+        "B": 54
+      },
+      "distinct": 2,
+      "support_size": 4,
+      "normalised_entropy": 0.4943497041442487,
+      "mode": "B",
+      "mode_share": 0.5625,
+      "abstention_share": 0.0,
+      "label_tvd_vs_gold": null,
+      "flags": [
+        "low_entropy"
+      ],
+      "verdict": "CAUTION",
+      "position": {
+        "decisive_n": 96,
+        "share_A": 0.4375
+      }
+    },
+    "interactive_judge:chatgpt_v1": {
+      "n": 24,
+      "counts": {
+        "A": 12,
+        "B": 12
+      },
+      "distinct": 2,
+      "support_size": 2,
+      "normalised_entropy": 1.0,
+      "mode": "A",
+      "mode_share": 0.5,
+      "abstention_share": 0.0,
+      "label_tvd_vs_gold": null,
+      "flags": [],
+      "verdict": "OK",
+      "position": {
+        "decisive_n": 24,
+        "share_A": 0.5
+      }
+    },
+    "nli:scifact": {
+      "n": 24,
+      "counts": {
+        "C": 4,
+        "S": 1,
+        "U": 19
+      },
+      "distinct": 3,
+      "support_size": 3,
+      "normalised_entropy": 0.560698787620506,
+      "mode": "U",
+      "mode_share": 0.7916666666666666,
+      "abstention_share": 0.0,
+      "label_tvd_vs_gold": 0.4583333333333333,
+      "flags": [
+        "label_distribution_mismatch"
+      ],
+      "verdict": "CAUTION"
+    },
+    "nli:generated_claims": {
+      "n": 24,
+      "counts": {
+        "C": 6,
+        "S": 8,
+        "U": 10
+      },
+      "distinct": 3,
+      "support_size": 3,
+      "normalised_entropy": 0.9808340377961401,
+      "mode": "U",
+      "mode_share": 0.4166666666666667,
+      "abstention_share": 0.0,
+      "label_tvd_vs_gold": null,
+      "flags": [],
+      "verdict": "OK"
+    },
+    "baseline:majority:answer": {
+      "n": 500,
+      "counts": {
+        "yes": 500
+      },
+      "distinct": 1,
+      "support_size": 3,
+      "normalised_entropy": -0.0,
+      "mode": "yes",
+      "mode_share": 1.0,
+      "abstention_share": 0.0,
+      "label_tvd_vs_gold": 0.448,
+      "flags": [
+        "constant_output",
+        "label_distribution_mismatch"
+      ],
+      "verdict": "UNINTERPRETABLE"
+    },
+    "baseline:question_only_v1:answer": {
+      "n": 500,
+      "counts": {
+        "maybe": 2,
+        "no": 111,
+        "yes": 387
+      },
+      "distinct": 3,
+      "support_size": 3,
+      "normalised_entropy": 0.5047268252167499,
+      "mode": "yes",
+      "mode_share": 0.774,
+      "abstention_share": 0.0,
+      "label_tvd_vs_gold": 0.222,
+      "flags": [],
+      "verdict": "OK"
+    },
+    "baseline:evidence_aware_v2:answer": {
+      "n": 500,
+      "counts": {
+        "no": 27,
+        "yes": 473
+      },
+      "distinct": 2,
+      "support_size": 3,
+      "normalised_entropy": 0.19126735820453689,
+      "mode": "yes",
+      "mode_share": 0.946,
+      "abstention_share": 0.0,
+      "label_tvd_vs_gold": 0.39399999999999996,
+      "flags": [
+        "dominant_mode",
+        "low_entropy",
+        "label_distribution_mismatch"
+      ],
+      "verdict": "CAUTION"
+    }
+  },
+  "uninterpretable": [
+    "baseline:majority:answer",
+    "generator:qwen:answer",
+    "generator:qwen:citation",
+    "generator:smol:citation",
+    "pair_judge:qwen"
+  ],
+  "caution": [
+    "baseline:evidence_aware_v2:answer",
+    "nli:scifact",
+    "pair_judge:smol"
+  ],
+  "note": "Screening rules, not tests. 'UNINTERPRETABLE' means a score computed on these outputs describes a constant or abstaining policy, not model competence or judge validity."
+}

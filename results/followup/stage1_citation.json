@@ -1,0 +1,116 @@
+{
+  "silver_reference": "section with highest TF-IDF cosine to the held-out author conclusion (LONG_ANSWER); evaluation-only proxy, not expert evidence annotation",
+  "pilot_24": {
+    "n_items": 24,
+    "mean_sections": 3.2916666666666665,
+    "share_first_section_background_role": 0.9583333333333334,
+    "policies": {
+      "always_first_section": {
+        "n": 24,
+        "structural_validity": 1.0,
+        "silver_match": 0.5416666666666666,
+        "cites_results_role": 0.0,
+        "cites_background_role": 0.9583333333333334,
+        "distinct_positions": 1
+      },
+      "always_last_section": {
+        "n": 24,
+        "structural_validity": 1.0,
+        "silver_match": 0.25,
+        "cites_results_role": 0.9583333333333334,
+        "cites_background_role": 0.0,
+        "distinct_positions": 4
+      },
+      "uniform_random_expectation": {
+        "n": 24,
+        "structural_validity": 1.0,
+        "silver_match": 0.32465277777777773,
+        "cites_results_role": 0.3298611111111111,
+        "cites_background_role": 0.3350694444444444,
+        "distinct_positions": null
+      },
+      "oracle_results_role_first": {
+        "n": 24,
+        "structural_validity": 1.0,
+        "silver_match": 0.25,
+        "cites_results_role": 1.0,
+        "cites_background_role": 0.0,
+        "distinct_positions": 4
+      },
+      "tfidf_question_retriever_v1v2": {
+        "n": 24,
+        "structural_validity": 1.0,
+        "silver_match": 0.5416666666666666,
+        "cites_results_role": 0.08333333333333333,
+        "cites_background_role": 0.875,
+        "distinct_positions": 4
+      },
+      "smollm2_generated": {
+        "n": 24,
+        "structural_validity": 1.0,
+        "silver_match": 0.5416666666666666,
+        "cites_results_role": 0.0,
+        "cites_background_role": 0.9583333333333334,
+        "distinct_positions": 1
+      },
+      "qwen_generated": {
+        "n": 24,
+        "structural_validity": 0.0,
+        "silver_match": 0.0,
+        "cites_results_role": 0.0,
+        "cites_background_role": 0.0,
+        "distinct_positions": 1
+      }
+    },
+    "share_silver_is_first_section": 0.5416666666666666
+  },
+  "test_500": {
+    "n_items": 500,
+    "mean_sections": 3.378,
+    "share_first_section_background_role": 0.948,
+    "policies": {
+      "always_first_section": {
+        "n": 500,
+        "structural_validity": 1.0,
+        "silver_match": 0.578,
+        "cites_results_role": 0.0,
+        "cites_background_role": 0.948,
+        "distinct_positions": 1
+      },
+      "always_last_section": {
+        "n": 500,
+        "structural_validity": 1.0,
+        "silver_match": 0.258,
+        "cites_results_role": 0.958,
+        "cites_background_role": 0.0,
+        "distinct_positions": 8
+      },
+      "uniform_random_expectation": {
+        "n": 500,
+        "structural_validity": 1.0,
+        "silver_match": 0.31709126984126984,
+        "cites_results_role": 0.3182920634920635,
+        "cites_background_role": 0.31688492063492063,
+        "distinct_positions": null
+      },
+      "oracle_results_role_first": {
+        "n": 500,
+        "structural_validity": 1.0,
+        "silver_match": 0.26,
+        "cites_results_role": 0.976,
+        "cites_background_role": 0.0,
+        "distinct_positions": 6
+      },
+      "tfidf_question_retriever_v1v2": {
+        "n": 500,
+        "structural_validity": 1.0,
+        "silver_match": 0.622,
+        "cites_results_role": 0.09,
+        "cites_background_role": 0.8,
+        "distinct_positions": 7
+      }
+    },
+    "share_silver_is_first_section": 0.578
+  },
+  "interpretation": "Every fixed or random policy is 100% structurally valid, so structural validity cannot distinguish grounded from ungrounded citation. Section role and position diversity do. Caution: the lexical silver reference (similarity to the author conclusion) itself favours the first, background/objective section, so it rewards the same fixed policy; it should not be used as a support label without human validation."
+}

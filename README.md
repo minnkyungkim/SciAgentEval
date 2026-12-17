@@ -4,9 +4,9 @@
 
 SciAgentEval investigates whether automated evaluation is reliable enough to support model decisions. It separates **answer accuracy**, **evaluator reliability**, and **semantic evidence validity**, and makes uncertainty and failure modes visible rather than treating a single score as proof of trustworthiness.
 
-**Minnkyung Kim** · Independent research project · v2.0.1 · December 2026
+**Minnkyung Kim** · Independent research project · v2.1.0 · December 2026
 
-[Open the evaluation dashboard](https://minnkyungkim.github.io/SciAgentEval/) · [Reproduce results](#reproduce) · [Experiment protocols](docs/LLM_EXTENSION.md) · [Release notes](CHANGELOG.md)
+[Open the evaluation dashboard](https://minnkyungkim.github.io/SciAgentEval/) · [Reproduce results](#reproduce) · [Experiment protocols](docs/LLM_EXTENSION.md) · [v3 follow-up analyses](docs/FOLLOWUP_V3.md) · [Release notes](CHANGELOG.md)
 
 The dashboard also works offline: download [SciAgentEval_Dashboard.html](SciAgentEval_Dashboard.html) using GitHub's download control and open it in a local browser. The GitHub file viewer itself displays HTML source, not the running dashboard.
 
@@ -22,6 +22,18 @@ The dashboard also works offline: download [SciAgentEval_Dashboard.html](SciAgen
 The previous pilot used reference-derived candidate answers. Version 2 adds actual local CPU inference, a frozen balanced QA sample, repeated evaluation by two open-weight LLMs, and independently trained NLI. These experiments are **exploratory**, not a leaderboard or production-grade safety claim.
 
 ![Evaluation pipeline: fixed data, CPU models, statistical and semantic evaluation, decision and audit](results/figures/evaluation_pipeline.png)
+
+## Version 3 follow-up: what the v2 scores did and did not measure
+
+v3 reanalyses the published artifacts (no new inference) and adds tooling for the next round. Full methods and tables: [docs/FOLLOWUP_V3.md](docs/FOLLOWUP_V3.md).
+
+- **Several v2 scores describe degenerate policies, not model competence.** A new screen flags Qwen's answers (`maybe` 24/24) and citations (0 on 24/24), SmolLM2's citations (section 1 on 24/24), and the Qwen judge (U on 64/96, and all 29 decisive choices were position A) as *uninterpretable*.
+- **Structural citation validity cannot separate grounded from ungrounded citation.** Every fixed or random policy scores 100%. SmolLM2 cited a RESULTS section on 0/24 items, against 33% expected at random. A cheap lexical "silver" reference would itself reward always citing section 1.
+- **The pilot was far too small.** Minimum detectable paired difference at n = 24 is about 38 pp. Detecting 5 pp needs about 700 items at the v1/v2 discordance rate.
+- **Judge-only rates are confidently wrong; a few human labels fix that.** In simulation, prediction-powered inference restores 95% coverage. With a strong judge, 50 human labels match about 150 human-only labels. With the current NLI model the judge adds almost nothing.
+- **Decisions should account for evaluator error.** A judge-scored release gate blocked a truly non-inferior update in 44–83% of simulated audits and blamed the model. An evaluator-aware gate reports INCONCLUSIVE instead. For selective verification on the real 500 predictions, the baseline's confidence (AUROC 0.55 for its own errors) certifies no safe automation. Uncertified thresholds breach their error target in 25–68% of splits.
+
+![v3 follow-up overview](results/figures/followup_v3.png)
 
 ## Evidence and evaluation results
 
@@ -52,6 +64,8 @@ Controlled perturbations detected 500/500 deliberately invalid evidence pointers
 | Evidence aware | 7/24 (29.2%) | 0.151 | — |
 | Qwen2.5-0.5B Q4_K_M | 8/24 (33.3%) | 0.167 | 0/24 |
 | SmolLM2-360M Q8_0 | 10/24 (41.7%) | 0.415 | 24/24 |
+
+*v3 note:* Qwen's 8/24 equals a constant `maybe` policy, and SmolLM2's 24/24 valid citations all point to section 1. Both are flagged as uninterpretable by the v3 degeneracy screen.
 
 SmolLM2 − Qwen accuracy difference: +8.3 pp (95% stratified paired bootstrap CI −12.5 to +29.2 pp; exact McNemar p = 0.774). Neither model is established as superior. Both models generated valid JSON on all 24 items; all Qwen answers were maybe and no Qwen claim had an eligible citation. Model sizes, quantization, and prompt conditions differ.
 
@@ -95,6 +109,7 @@ python scripts/verify_release.py
 python scripts/verify_release.py --reanalyse
 # Public artifact tests require no private input files
 python -m unittest discover -s tests -p "test_public_artifacts.py" -v
+python -m unittest discover -s tests -p "test_followup.py" -v
 python build_dashboard.py --check
 node tests/dashboard_static.cjs
 ```
@@ -108,6 +123,7 @@ python run_stress.py
 python build_figures.py
 python build_portfolio_figures.py
 python build_dashboard.py
+python run_followup.py   # v3 reanalysis (~1 min, no model inference)
 python -m unittest discover -s tests -v
 ```
 
@@ -130,12 +146,15 @@ The baseline runner downloads the original PubMedQA dataset if it is absent, and
 | `tests/`, `scripts/verify_release.py` | Unit, artifact and dashboard interaction tests; hash checks |
 | `.github/workflows/ci.yml` | Automatic public artifact audits and baseline integration tests |
 | `docs/` | Detailed methods, Pages entrypoint and publication setup |
+| `run_followup.py`, `results/followup/` | v3 reanalysis: degeneracy screen, citation baselines, power, PPI simulation, evaluator-aware gate, selective verification |
+| `run_judges.py` | Independent, cross-assigned pairwise judges (API or local GGUF) for the next inference round |
+| `src/sciagenteval/{diagnostics,citation,judges,power,ppi,judge_gate,selective,trajectory}.py` | v3 modules (tests: `tests/test_followup.py`) |
 
 ## Limitations and next research steps
 
 This is a small independent portfolio prototype, not a clinical tool or autonomous-agent benchmark. Exact duplicate audits do not exclude paraphrases or pretraining overlap. Balanced pilot metrics are not population prevalence estimates. Small quantized models and shared generator/judge identities limit generalization; nominal intervals are exploratory and not multiplicity-adjusted. NLI is general-domain and used at cited-section granularity, not validated expert claim truth. Optional generative semantic judging was deferred due to compute scope before judge/NLI outcomes were inspected.
 
-Next: larger model families, power-informed holdouts, human claim and pair-quality annotations, independent judges, scientific passage retrieval, and evaluation of long-horizon tool-use trajectories. Do not mistake reproducible metric reanalysis for an independent rerun of model inference.
+Next (tooling now in place, see [v3](docs/FOLLOWUP_V3.md)): run independent judges and larger generators with `run_judges.py`; collect human claim labels under the [annotation protocol](docs/ANNOTATION_PROTOCOL.md) and use them for PPI estimates and per-system judge validation; size the next holdout with `sciagenteval.power`; find uncertainty signals informative enough for certified selective verification; and evaluate multi-step agents with the [trajectory design](docs/AGENT_TRAJECTORY_DESIGN.md). Do not mistake reproducible metric reanalysis for an independent rerun of model inference.
 
 ## Attribution, citation and data sources
 

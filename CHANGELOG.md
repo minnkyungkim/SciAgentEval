@@ -1,5 +1,22 @@
 # Changelog
 
+## 2.1.0 — 2026-12-17 (v3 follow-up analyses)
+
+### Added
+- Degenerate-output screen (`diagnostics`) applied to all published output streams; constant and abstaining policies are flagged as uninterpretable.
+- Citation policy baselines and section-role analysis (`citation`), including a claim-support scorer for private generated claims.
+- Independent, cross-assigned pairwise judge runner with OpenAI-compatible, llama.cpp and mock backends (`judges`, `run_judges.py`); not yet run with real judges.
+- Power and sample-size planning (`power`), prediction-powered inference with simulation study (`ppi`), human annotation protocol and pilot sample frame.
+- Evaluator-aware three-valued release gate (`judge_gate`) and risk-controlled selective verification with Learn-then-Test (`selective`), evaluated on the real 500 predictions.
+- Trajectory schema and step-level metrics for multi-step agents (`trajectory`), with design document.
+- `run_followup.py`, `results/followup/`, `results/figures/followup_v3.png`, `docs/FOLLOWUP_V3.md`, 17 unit tests.
+
+### Clarified
+- README notes that v2's Qwen accuracy and SmolLM2 citation validity reflect constant policies.
+
+### Retained
+- All v1/v2 protocols, records and metric files are unchanged; no new model inference was run.
+
 ## 2.0.1 — 2026-12-17
 
 ### Changed

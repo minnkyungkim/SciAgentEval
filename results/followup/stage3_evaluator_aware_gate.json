@@ -1,0 +1,334 @@
+{
+  "margin": 0.03,
+  "gold_label_gate_accuracy_noninferiority": {
+    "real_v2_vs_v1": "PASS",
+    "semi_synthetic_regression": "HOLD"
+  },
+  "results": [
+    {
+      "scenario": "real_v2_vs_v1",
+      "true_delta": 0.020000000000000018,
+      "judge": "strong",
+      "sensitivity": 0.95,
+      "specificity": 0.9,
+      "n_validation": 24,
+      "reps": 200,
+      "aware_gate": {
+        "PASS": 0.37,
+        "HOLD": 0.0,
+        "INCONCLUSIVE": 0.63
+      },
+      "naive_judge_gate": {
+        "PASS": 0.56,
+        "HOLD": 0.44
+      }
+    },
+    {
+      "scenario": "real_v2_vs_v1",
+      "true_delta": 0.020000000000000018,
+      "judge": "strong",
+      "sensitivity": 0.95,
+      "specificity": 0.9,
+      "n_validation": 100,
+      "reps": 200,
+      "aware_gate": {
+        "PASS": 0.45,
+        "HOLD": 0.0,
+        "INCONCLUSIVE": 0.55
+      },
+      "naive_judge_gate": {
+        "PASS": 0.54,
+        "HOLD": 0.46
+      }
+    },
+    {
+      "scenario": "real_v2_vs_v1",
+      "true_delta": 0.020000000000000018,
+      "judge": "strong",
+      "sensitivity": 0.95,
+      "specificity": 0.9,
+      "n_validation": 300,
+      "reps": 200,
+      "aware_gate": {
+        "PASS": 0.325,
+        "HOLD": 0.0,
+        "INCONCLUSIVE": 0.675
+      },
+      "naive_judge_gate": {
+        "PASS": 0.43,
+        "HOLD": 0.57
+      }
+    },
+    {
+      "scenario": "real_v2_vs_v1",
+      "true_delta": 0.020000000000000018,
+      "judge": "moderate",
+      "sensitivity": 0.8,
+      "specificity": 0.75,
+      "n_validation": 24,
+      "reps": 200,
+      "aware_gate": {
+        "PASS": 0.085,
+        "HOLD": 0.0,
+        "INCONCLUSIVE": 0.915
+      },
+      "naive_judge_gate": {
+        "PASS": 0.33,
+        "HOLD": 0.67
+      }
+    },
+    {
+      "scenario": "real_v2_vs_v1",
+      "true_delta": 0.020000000000000018,
+      "judge": "moderate",
+      "sensitivity": 0.8,
+      "specificity": 0.75,
+      "n_validation": 100,
+      "reps": 200,
+      "aware_gate": {
+        "PASS": 0.105,
+        "HOLD": 0.0,
+        "INCONCLUSIVE": 0.895
+      },
+      "naive_judge_gate": {
+        "PASS": 0.3,
+        "HOLD": 0.7
+      }
+    },
+    {
+      "scenario": "real_v2_vs_v1",
+      "true_delta": 0.020000000000000018,
+      "judge": "moderate",
+      "sensitivity": 0.8,
+      "specificity": 0.75,
+      "n_validation": 300,
+      "reps": 200,
+      "aware_gate": {
+        "PASS": 0.09,
+        "HOLD": 0.005,
+        "INCONCLUSIVE": 0.905
+      },
+      "naive_judge_gate": {
+        "PASS": 0.24,
+        "HOLD": 0.76
+      }
+    },
+    {
+      "scenario": "real_v2_vs_v1",
+      "true_delta": 0.020000000000000018,
+      "judge": "weak",
+      "sensitivity": 0.7,
+      "specificity": 0.6,
+      "n_validation": 24,
+      "reps": 200,
+      "aware_gate": {
+        "PASS": 0.0,
+        "HOLD": 0.0,
+        "INCONCLUSIVE": 1.0
+      },
+      "naive_judge_gate": {
+        "PASS": 0.2,
+        "HOLD": 0.8
+      }
+    },
+    {
+      "scenario": "real_v2_vs_v1",
+      "true_delta": 0.020000000000000018,
+      "judge": "weak",
+      "sensitivity": 0.7,
+      "specificity": 0.6,
+      "n_validation": 100,
+      "reps": 200,
+      "aware_gate": {
+        "PASS": 0.0,
+        "HOLD": 0.0,
+        "INCONCLUSIVE": 1.0
+      },
+      "naive_judge_gate": {
+        "PASS": 0.215,
+        "HOLD": 0.785
+      }
+    },
+    {
+      "scenario": "real_v2_vs_v1",
+      "true_delta": 0.020000000000000018,
+      "judge": "weak",
+      "sensitivity": 0.7,
+      "specificity": 0.6,
+      "n_validation": 300,
+      "reps": 200,
+      "aware_gate": {
+        "PASS": 0.0,
+        "HOLD": 0.0,
+        "INCONCLUSIVE": 1.0
+      },
+      "naive_judge_gate": {
+        "PASS": 0.17,
+        "HOLD": 0.83
+      }
+    },
+    {
+      "scenario": "semi_synthetic_regression",
+      "true_delta": -0.040000000000000036,
+      "judge": "strong",
+      "sensitivity": 0.95,
+      "specificity": 0.9,
+      "n_validation": 24,
+      "reps": 200,
+      "aware_gate": {
+        "PASS": 0.0,
+        "HOLD": 0.0,
+        "INCONCLUSIVE": 1.0
+      },
+      "naive_judge_gate": {
+        "PASS": 0.0,
+        "HOLD": 1.0
+      }
+    },
+    {
+      "scenario": "semi_synthetic_regression",
+      "true_delta": -0.040000000000000036,
+      "judge": "strong",
+      "sensitivity": 0.95,
+      "specificity": 0.9,
+      "n_validation": 100,
+      "reps": 200,
+      "aware_gate": {
+        "PASS": 0.0,
+        "HOLD": 0.0,
+        "INCONCLUSIVE": 1.0
+      },
+      "naive_judge_gate": {
+        "PASS": 0.0,
+        "HOLD": 1.0
+      }
+    },
+    {
+      "scenario": "semi_synthetic_regression",
+      "true_delta": -0.040000000000000036,
+      "judge": "strong",
+      "sensitivity": 0.95,
+      "specificity": 0.9,
+      "n_validation": 300,
+      "reps": 200,
+      "aware_gate": {
+        "PASS": 0.0,
+        "HOLD": 0.01,
+        "INCONCLUSIVE": 0.99
+      },
+      "naive_judge_gate": {
+        "PASS": 0.0,
+        "HOLD": 1.0
+      }
+    },
+    {
+      "scenario": "semi_synthetic_regression",
+      "true_delta": -0.040000000000000036,
+      "judge": "moderate",
+      "sensitivity": 0.8,
+      "specificity": 0.75,
+      "n_validation": 24,
+      "reps": 200,
+      "aware_gate": {
+        "PASS": 0.02,
+        "HOLD": 0.01,
+        "INCONCLUSIVE": 0.97
+      },
+      "naive_judge_gate": {
+        "PASS": 0.035,
+        "HOLD": 0.965
+      }
+    },
+    {
+      "scenario": "semi_synthetic_regression",
+      "true_delta": -0.040000000000000036,
+      "judge": "moderate",
+      "sensitivity": 0.8,
+      "specificity": 0.75,
+      "n_validation": 100,
+      "reps": 200,
+      "aware_gate": {
+        "PASS": 0.005,
+        "HOLD": 0.015,
+        "INCONCLUSIVE": 0.98
+      },
+      "naive_judge_gate": {
+        "PASS": 0.01,
+        "HOLD": 0.99
+      }
+    },
+    {
+      "scenario": "semi_synthetic_regression",
+      "true_delta": -0.040000000000000036,
+      "judge": "moderate",
+      "sensitivity": 0.8,
+      "specificity": 0.75,
+      "n_validation": 300,
+      "reps": 200,
+      "aware_gate": {
+        "PASS": 0.0,
+        "HOLD": 0.015,
+        "INCONCLUSIVE": 0.985
+      },
+      "naive_judge_gate": {
+        "PASS": 0.02,
+        "HOLD": 0.98
+      }
+    },
+    {
+      "scenario": "semi_synthetic_regression",
+      "true_delta": -0.040000000000000036,
+      "judge": "weak",
+      "sensitivity": 0.7,
+      "specificity": 0.6,
+      "n_validation": 24,
+      "reps": 200,
+      "aware_gate": {
+        "PASS": 0.005,
+        "HOLD": 0.005,
+        "INCONCLUSIVE": 0.99
+      },
+      "naive_judge_gate": {
+        "PASS": 0.075,
+        "HOLD": 0.925
+      }
+    },
+    {
+      "scenario": "semi_synthetic_regression",
+      "true_delta": -0.040000000000000036,
+      "judge": "weak",
+      "sensitivity": 0.7,
+      "specificity": 0.6,
+      "n_validation": 100,
+      "reps": 200,
+      "aware_gate": {
+        "PASS": 0.0,
+        "HOLD": 0.0,
+        "INCONCLUSIVE": 1.0
+      },
+      "naive_judge_gate": {
+        "PASS": 0.09,
+        "HOLD": 0.91
+      }
+    },
+    {
+      "scenario": "semi_synthetic_regression",
+      "true_delta": -0.040000000000000036,
+      "judge": "weak",
+      "sensitivity": 0.7,
+      "specificity": 0.6,
+      "n_validation": 300,
+      "reps": 200,
+      "aware_gate": {
+        "PASS": 0.0,
+        "HOLD": 0.0,
+        "INCONCLUSIVE": 1.0
+      },
+      "naive_judge_gate": {
+        "PASS": 0.08,
+        "HOLD": 0.92
+      }
+    }
+  ],
+  "note": "Judge noise is simulated on top of real gold-scored correctness of the 500 test predictions. The regression scenario flips 30 correct v2 answers to incorrect (semi-synthetic). Only the accuracy non-inferiority check is modelled here."
+}

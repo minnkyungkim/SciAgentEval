@@ -1,0 +1,262 @@
+{
+  "observed_nli_binarised_supported": {
+    "sensitivity": 0.125,
+    "specificity": 1.0,
+    "n": 24
+  },
+  "simulations": [
+    {
+      "judge": "observed_nli_on_scifact_binarised",
+      "sensitivity": 0.125,
+      "specificity": 1.0,
+      "true_rate": 0.3,
+      "n_human": 50,
+      "N_judge_only": 2000,
+      "classical": {
+        "coverage": 0.934,
+        "mean_width": 0.2538150698875059,
+        "bias": 0.0020399999999999863
+      },
+      "naive_judge": {
+        "coverage": 0.0,
+        "mean_width": 0.016609903632642517,
+        "bias": -0.2625815
+      },
+      "ppi": {
+        "coverage": 0.93,
+        "mean_width": 0.24366625277448403,
+        "bias": 0.00011850000000002137
+      },
+      "ppi_pp": {
+        "coverage": 0.922,
+        "mean_width": 0.24300047166884398,
+        "bias": -0.007929032348265919
+      }
+    },
+    {
+      "judge": "observed_nli_on_scifact_binarised",
+      "sensitivity": 0.125,
+      "specificity": 1.0,
+      "true_rate": 0.3,
+      "n_human": 100,
+      "N_judge_only": 2000,
+      "classical": {
+        "coverage": 0.938,
+        "mean_width": 0.179553575184242,
+        "bias": 0.0007400000000000184
+      },
+      "naive_judge": {
+        "coverage": 0.0,
+        "mean_width": 0.01665430446353225,
+        "bias": -0.2623775
+      },
+      "ppi": {
+        "coverage": 0.927,
+        "mean_width": 0.17331220130578695,
+        "bias": 0.0018524999999999792
+      },
+      "ppi_pp": {
+        "coverage": 0.921,
+        "mean_width": 0.17249045870186785,
+        "bias": -0.0032230283076750132
+      }
+    },
+    {
+      "judge": "observed_nli_on_scifact_binarised",
+      "sensitivity": 0.125,
+      "specificity": 1.0,
+      "true_rate": 0.3,
+      "n_human": 200,
+      "N_judge_only": 2000,
+      "classical": {
+        "coverage": 0.941,
+        "mean_width": 0.12680210605437686,
+        "bias": -0.0012250000000000316
+      },
+      "naive_judge": {
+        "coverage": 0.0,
+        "mean_width": 0.016646703322979167,
+        "bias": -0.262412
+      },
+      "ppi": {
+        "coverage": 0.95,
+        "mean_width": 0.12282400111172606,
+        "bias": -0.0010969999999999591
+      },
+      "ppi_pp": {
+        "coverage": 0.943,
+        "mean_width": 0.12177199074390163,
+        "bias": -0.003928447360102949
+      }
+    },
+    {
+      "judge": "moderate_judge",
+      "sensitivity": 0.8,
+      "specificity": 0.8,
+      "true_rate": 0.3,
+      "n_human": 50,
+      "N_judge_only": 2000,
+      "classical": {
+        "coverage": 0.934,
+        "mean_width": 0.2538150698875059,
+        "bias": 0.0020399999999999863
+      },
+      "naive_judge": {
+        "coverage": 0.0,
+        "mean_width": 0.04255130298061165,
+        "bias": 0.08038050000000002
+      },
+      "ppi": {
+        "coverage": 0.948,
+        "mean_width": 0.2466083433717623,
+        "bias": -0.0010195000000000065
+      },
+      "ppi_pp": {
+        "coverage": 0.939,
+        "mean_width": 0.20784162893059466,
+        "bias": -0.002574914304357634
+      }
+    },
+    {
+      "judge": "moderate_judge",
+      "sensitivity": 0.8,
+      "specificity": 0.8,
+      "true_rate": 0.3,
+      "n_human": 100,
+      "N_judge_only": 2000,
+      "classical": {
+        "coverage": 0.938,
+        "mean_width": 0.179553575184242,
+        "bias": 0.0007400000000000184
+      },
+      "naive_judge": {
+        "coverage": 0.0,
+        "mean_width": 0.042550268701794576,
+        "bias": 0.08027300000000004
+      },
+      "ppi": {
+        "coverage": 0.949,
+        "mean_width": 0.1757105380098859,
+        "bias": 0.0014230000000000076
+      },
+      "ppi_pp": {
+        "coverage": 0.943,
+        "mean_width": 0.1479008141383555,
+        "bias": -5.92845131845432e-05
+      }
+    },
+    {
+      "judge": "moderate_judge",
+      "sensitivity": 0.8,
+      "specificity": 0.8,
+      "true_rate": 0.3,
+      "n_human": 200,
+      "N_judge_only": 2000,
+      "classical": {
+        "coverage": 0.941,
+        "mean_width": 0.12680210605437686,
+        "bias": -0.0012250000000000316
+      },
+      "naive_judge": {
+        "coverage": 0.0,
+        "mean_width": 0.042547091060029234,
+        "bias": 0.08012199999999997
+      },
+      "ppi": {
+        "coverage": 0.943,
+        "mean_width": 0.12874746069693982,
+        "bias": 0.0004470000000000307
+      },
+      "ppi_pp": {
+        "coverage": 0.95,
+        "mean_width": 0.10634078534677648,
+        "bias": -0.001001750110585009
+      }
+    },
+    {
+      "judge": "strong_judge",
+      "sensitivity": 0.95,
+      "specificity": 0.9,
+      "true_rate": 0.3,
+      "n_human": 50,
+      "N_judge_only": 2000,
+      "classical": {
+        "coverage": 0.934,
+        "mean_width": 0.2538150698875059,
+        "bias": 0.0020399999999999863
+      },
+      "naive_judge": {
+        "coverage": 0.001,
+        "mean_width": 0.04195461882541784,
+        "bias": 0.05553400000000003
+      },
+      "ppi": {
+        "coverage": 0.919,
+        "mean_width": 0.16237852654894752,
+        "bias": -0.0022059999999999858
+      },
+      "ppi_pp": {
+        "coverage": 0.921,
+        "mean_width": 0.1487933435065009,
+        "bias": -0.005915392043189194
+      }
+    },
+    {
+      "judge": "strong_judge",
+      "sensitivity": 0.95,
+      "specificity": 0.9,
+      "true_rate": 0.3,
+      "n_human": 100,
+      "N_judge_only": 2000,
+      "classical": {
+        "coverage": 0.938,
+        "mean_width": 0.179553575184242,
+        "bias": 0.0007400000000000184
+      },
+      "naive_judge": {
+        "coverage": 0.0,
+        "mean_width": 0.04194050023660493,
+        "bias": 0.05494500000000002
+      },
+      "ppi": {
+        "coverage": 0.952,
+        "mean_width": 0.11780001869870158,
+        "bias": -0.0004550000000000387
+      },
+      "ppi_pp": {
+        "coverage": 0.94,
+        "mean_width": 0.10721881207388319,
+        "bias": -0.0023463509218150658
+      }
+    },
+    {
+      "judge": "strong_judge",
+      "sensitivity": 0.95,
+      "specificity": 0.9,
+      "true_rate": 0.3,
+      "n_human": 200,
+      "N_judge_only": 2000,
+      "classical": {
+        "coverage": 0.941,
+        "mean_width": 0.12680210605437686,
+        "bias": -0.0012250000000000316
+      },
+      "naive_judge": {
+        "coverage": 0.0,
+        "mean_width": 0.04194393430965139,
+        "bias": 0.05510950000000003
+      },
+      "ppi": {
+        "coverage": 0.945,
+        "mean_width": 0.08937505130960548,
+        "bias": 0.00010450000000000736
+      },
+      "ppi_pp": {
+        "coverage": 0.943,
+        "mean_width": 0.07965160935109813,
+        "bias": -0.0013472589917869482
+      }
+    }
+  ],
+  "note": "Synthetic labels with i.i.d. judge errors, true rate 0.3; coverage target 0.95. The naive judge mean is biased whenever Se*p + (1-Sp)*(1-p) != p; PPI restores coverage, and narrows the interval relative to human labels alone only when the judge is informative."
+}
