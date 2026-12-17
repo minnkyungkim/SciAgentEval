@@ -41,12 +41,11 @@ Two annotators with biomedical or life-science reading experience; a third adjud
 
 ```python
 import csv, json
-gen = {(r["pmid"], r["model"]): r for r in map(json.loads, open("results/llm_extension/generation.private.jsonl"))}
+gen = {(r["pmid"], r["model"]): r for m in ("qwen", "smol")
+       for r in map(json.loads, open(f"results/llm_extension/generation_{m}.private.jsonl"))}
 rows = list(csv.DictReader(open("results/followup/annotation_frame_pilot.csv")))
 for r in rows:
     r["claim_text"] = gen[(r["pmid"], r["generator"])]["claim"]
 with open("results/followup/annotation_frame_pilot.private.csv", "w", newline="") as f:
     w = csv.DictWriter(f, fieldnames=rows[0].keys()); w.writeheader(); w.writerows(rows)
 ```
-
-Adjust the private file name to the one your v2 run produced.

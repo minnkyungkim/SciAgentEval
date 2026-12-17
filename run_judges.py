@@ -5,7 +5,8 @@
 Example config (keep API keys in the environment, never in the file):
 
 {
-  "generations": "results/llm_extension/generation.private.jsonl",
+  "generations": ["results/llm_extension/generation_qwen.private.jsonl",
+                  "results/llm_extension/generation_smol.private.jsonl"],
   "output": "results/followup/judges.private.jsonl",
   "seeds": [1103, 2909],
   "judges": [
@@ -34,7 +35,14 @@ from sciagenteval.data import fetch, read_jsonl, write_json
 
 def load(cfg_path: str):
     cfg = json.loads(Path(cfg_path).read_text())
-    gens = read_jsonl(ROOT / cfg["generations"])
+    files = cfg["generations"] if isinstance(cfg["generations"], list) else [cfg["generations"]]
+    gens = [g for f in files for g in read_jsonl(ROOT / f)]
+    # v2 private records carry no gold label; take it from the public derived records
+    public = ROOT / "results" / "llm_extension" / "generation_public.jsonl"
+    if public.exists():
+        gold = {(g["model"], g["pmid"]): g["gold"] for g in read_jsonl(public)}
+        for g in gens:
+            g.setdefault("gold", gold.get((g["model"], g["pmid"])))
     generations = {(g["model"], g["pmid"]): g for g in gens if g.get("parse_valid", True)}
     pmids = sorted({p for _, p in generations})
     models = sorted({m for m, _ in generations})
@@ -65,7 +73,7 @@ def main():
                 sys.exit(f"unknown judge type {j['type']}")
         rows = judges.plan(pmids, models, list(backends), cfg.get("seeds", [1103, 2909]))
         judges.run(rows, backends, tasks, generations, out)
-    correct = {(m, p): g["answer"] == g.get("gold") for (m, p), g in generations.items() if "gold" in g}
+    correct = {(m, p): g["answer"] == g["gold"] for (m, p), g in generations.items() if g.get("gold")}
     summary = judges.analyse(read_jsonl(out), correct or None)
     write_json(out.with_name(out.stem.replace(".private", "") + "_summary.json"), summary)
     print(json.dumps(summary, indent=2))
