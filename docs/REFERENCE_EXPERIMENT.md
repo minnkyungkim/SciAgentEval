@@ -4,7 +4,7 @@
 - **Development:** December 2026
 - **Attribution and rights:** [NOTICE.md](../NOTICE.md) · [CITATION.cff](../CITATION.cff)
 
-Independent research portfolio; not affiliated with Risorius or NOE. Implementation, reference experiments and documentation were developed with ChatGPT assistance. The recorded results are AI-assisted project artifacts and are not a claim that Minnkyung Kim personally authored every line or independently ran every experiment.
+This is an independent research project focused on trustworthy scientific AI evaluation. AI assistance was used for implementation, experimental execution, and documentation.
 
 The employer-facing technical reports are intentionally kept private. This public repository provides the implementation, reproducibility instructions, derived evaluation artifacts and dashboard.
 
@@ -105,5 +105,4 @@ See [NOTICE.md](../NOTICE.md) for attribution, scope of rights and third-party m
 1. Jin, Q., Dhingra, B., Liu, Z., Cohen, W. W., & Lu, X. (2019). PubMedQA: A Dataset for Biomedical Research Question Answering. EMNLP-IJCNLP, 2567–2577. https://aclanthology.org/D19-1259/ ; https://github.com/pubmedqa/pubmedqa
 2. Zheng, L., et al. (2023). Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena. NeurIPS Datasets and Benchmarks. https://arxiv.org/abs/2306.05685
 3. FutureHouse. LAB-Bench (2024), scientific research capability benchmark. https://github.com/Future-House/LAB-Bench — relevant extension, not evaluated here.
-4. Risorius. AI Evaluation Engineer listing and NOE description (reviewed Dec 16, 2026). https://www.wanted.co.kr/wd/403242 ; https://www.risorius.kr/ — motivation only; no internal data or proprietary system access.
 
